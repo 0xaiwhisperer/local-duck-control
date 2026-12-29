@@ -1,0 +1,259 @@
+{
+ "model": "Open_Duck_Mini/mini_bdx/robots/open_duck_mini_v2/robot.urdf (creator CAD export, full resolution, with STS3215 cases and horns)",
+ "pose": "all other joints at 0 (straight leg)",
+ "angles": "sim joint convention (same as the wizard), degrees",
+ "not_modelled": [
+  "cables",
+  "screw heads",
+  "zip ties",
+  "foam/tape",
+  "part flex"
+ ],
+ "stops": {
+  "left": {
+   "hip_yaw": {
+    "plus": {
+     "stop_deg": 23.66,
+     "direction": "toes out",
+     "moving_part": "knee_and_ankle_assembly/left_knee_to_ankle_right_sheet",
+     "fixed_part": "world/body_middle_bottom",
+     "lever_mm": 42.1,
+     "deg_per_0p2mm": 0.27,
+     "trust": "B",
+     "note": "sheet edge against the shell opening; rigid parts, but an edge contact"
+    },
+    "minus": {
+     "stop_deg": -23.64,
+     "direction": "toes in",
+     "moving_part": "left_roll_to_pitch_assembly/left_roll_to_pitch",
+     "fixed_part": "world/body_middle_bottom",
+     "lever_mm": 40.3,
+     "deg_per_0p2mm": 0.28,
+     "trust": "A",
+     "note": "hip bracket side against the shell opening; rigid, long lever"
+    },
+    "span_deg": 47.3,
+    "midpoint_deg": 0.01
+   },
+   "hip_roll": {
+    "plus": {
+     "stop_deg": 23.75,
+     "direction": "leg inward",
+     "moving_part": "left_roll_to_pitch_assembly/left_roll_to_pitch",
+     "fixed_part": "world/trunk_bottom",
+     "lever_mm": 16.7,
+     "deg_per_0p2mm": 0.68,
+     "trust": "B",
+     "note": "rounded nose of the hip bracket on the trunk bottom plate; rigid, short lever"
+    },
+    "minus": {
+     "stop_deg": -20.14,
+     "direction": "leg outward",
+     "moving_part": "left_roll_to_pitch_assembly/left_roll_to_pitch",
+     "fixed_part": "hip_roll_assembly/servo_bottom",
+     "lever_mm": 21.5,
+     "deg_per_0p2mm": 0.53,
+     "trust": "A",
+     "note": "hip bracket face against the roll servo case; rigid and broad"
+    },
+    "span_deg": 43.89,
+    "midpoint_deg": 1.8
+   },
+   "hip_pitch": {
+    "plus": {
+     "stop_deg": 12.95,
+     "direction": "thigh forward",
+     "moving_part": "knee_and_ankle_assembly/leg_spacer",
+     "fixed_part": "left_roll_to_pitch_assembly/servo_bottom",
+     "lever_mm": 19.3,
+     "deg_per_0p2mm": 0.59,
+     "trust": "A",
+     "note": "thigh spacer end against the hip-pitch servo case; rigid"
+    },
+    "minus": {
+     "stop_deg": -75.52,
+     "direction": "thigh back (crouch way)",
+     "moving_part": "knee_and_ankle_assembly/left_cache",
+     "fixed_part": "left_roll_to_pitch_assembly/left_roll_to_pitch",
+     "lever_mm": 42.0,
+     "deg_per_0p2mm": 0.27,
+     "trust": "C",
+     "note": "thigh cover against the hip bracket; the cover is a cosmetic shell and flexes"
+    },
+    "span_deg": 88.47,
+    "midpoint_deg": -31.28
+   },
+   "knee": {
+    "plus": {
+     "stop_deg": 102.95,
+     "direction": "shank forward (fold, crouch way)",
+     "moving_part": "knee_and_ankle_assembly_2/leg_spacer",
+     "fixed_part": "knee_and_ankle_assembly/servo_bottom",
+     "lever_mm": 19.3,
+     "deg_per_0p2mm": 0.59,
+     "trust": "A",
+     "note": "shank spacer end against the knee servo case; rigid"
+    },
+    "minus": {
+     "stop_deg": -28.19,
+     "direction": "shank back",
+     "moving_part": "knee_and_ankle_assembly_2/left_knee_to_ankle_left_sheet",
+     "fixed_part": "knee_and_ankle_assembly/left_cache",
+     "lever_mm": 23.4,
+     "deg_per_0p2mm": 0.49,
+     "trust": "C",
+     "note": "shank sheet against the thigh cover; the cover flexes"
+    },
+    "span_deg": 131.14,
+    "midpoint_deg": 37.38
+   },
+   "ankle": {
+    "plus": {
+     "stop_deg": 47.86,
+     "direction": "toes up",
+     "moving_part": "foot_assembly/foot_side",
+     "fixed_part": "knee_and_ankle_assembly_2/left_knee_to_ankle_right_sheet",
+     "lever_mm": 24.4,
+     "deg_per_0p2mm": 0.47,
+     "trust": "A",
+     "note": "foot side plate against the end of the shank sheets; rigid"
+    },
+    "minus": {
+     "stop_deg": -65.28,
+     "direction": "toes down",
+     "moving_part": "foot_assembly/foot_side",
+     "fixed_part": "knee_and_ankle_assembly_2/left_knee_to_ankle_right_sheet",
+     "lever_mm": 24.4,
+     "deg_per_0p2mm": 0.47,
+     "trust": "A",
+     "note": "foot side plate against the end of the shank sheets; rigid"
+    },
+    "span_deg": 113.14,
+    "midpoint_deg": -8.71
+   }
+  },
+  "right": {
+   "hip_yaw": {
+    "plus": {
+     "stop_deg": 23.64,
+     "direction": "toes in",
+     "moving_part": "right_roll_to_pitch_assembly/right_roll_to_pitch",
+     "fixed_part": "world/body_middle_bottom",
+     "lever_mm": 40.3,
+     "deg_per_0p2mm": 0.28,
+     "trust": "A",
+     "note": "hip bracket side against the shell opening; rigid, long lever"
+    },
+    "minus": {
+     "stop_deg": -23.59,
+     "direction": "toes out",
+     "moving_part": "knee_and_ankle_assembly_3/left_knee_to_ankle_left_sheet",
+     "fixed_part": "world/body_middle_bottom",
+     "lever_mm": 42.1,
+     "deg_per_0p2mm": 0.27,
+     "trust": "B",
+     "note": "sheet edge against the shell opening; rigid parts, but an edge contact"
+    },
+    "span_deg": 47.23,
+    "midpoint_deg": 0.03
+   },
+   "hip_roll": {
+    "plus": {
+     "stop_deg": 20.14,
+     "direction": "leg outward",
+     "moving_part": "right_roll_to_pitch_assembly/right_roll_to_pitch",
+     "fixed_part": "hip_roll_assembly_2/servo_bottom",
+     "lever_mm": 21.5,
+     "deg_per_0p2mm": 0.53,
+     "trust": "A",
+     "note": "hip bracket face against the roll servo case; rigid and broad"
+    },
+    "minus": {
+     "stop_deg": -23.75,
+     "direction": "leg inward",
+     "moving_part": "right_roll_to_pitch_assembly/right_roll_to_pitch",
+     "fixed_part": "world/trunk_bottom",
+     "lever_mm": 16.7,
+     "deg_per_0p2mm": 0.68,
+     "trust": "B",
+     "note": "rounded nose of the hip bracket on the trunk bottom plate; rigid, short lever"
+    },
+    "span_deg": 43.89,
+    "midpoint_deg": -1.8
+   },
+   "hip_pitch": {
+    "plus": {
+     "stop_deg": 75.52,
+     "direction": "thigh back (crouch way)",
+     "moving_part": "knee_and_ankle_assembly_3/right_cache",
+     "fixed_part": "right_roll_to_pitch_assembly/right_roll_to_pitch",
+     "lever_mm": 42.0,
+     "deg_per_0p2mm": 0.27,
+     "trust": "C",
+     "note": "thigh cover against the hip bracket; the cover is a cosmetic shell and flexes"
+    },
+    "minus": {
+     "stop_deg": -12.95,
+     "direction": "thigh forward",
+     "moving_part": "knee_and_ankle_assembly_3/leg_spacer",
+     "fixed_part": "right_roll_to_pitch_assembly/servo_bottom",
+     "lever_mm": 19.3,
+     "deg_per_0p2mm": 0.59,
+     "trust": "A",
+     "note": "thigh spacer end against the hip-pitch servo case; rigid"
+    },
+    "span_deg": 88.47,
+    "midpoint_deg": 31.28
+   },
+   "knee": {
+    "plus": {
+     "stop_deg": 102.95,
+     "direction": "shank forward (fold, crouch way)",
+     "moving_part": "knee_and_ankle_assembly_4/leg_spacer",
+     "fixed_part": "knee_and_ankle_assembly_3/servo_bottom",
+     "lever_mm": 19.3,
+     "deg_per_0p2mm": 0.59,
+     "trust": "A",
+     "note": "shank spacer end against the knee servo case; rigid"
+    },
+    "minus": {
+     "stop_deg": -28.19,
+     "direction": "shank back",
+     "moving_part": "knee_and_ankle_assembly_4/left_knee_to_ankle_right_sheet",
+     "fixed_part": "knee_and_ankle_assembly_3/right_cache",
+     "lever_mm": 23.4,
+     "deg_per_0p2mm": 0.49,
+     "trust": "C",
+     "note": "shank sheet against the thigh cover; the cover flexes"
+    },
+    "span_deg": 131.14,
+    "midpoint_deg": 37.38
+   },
+   "ankle": {
+    "plus": {
+     "stop_deg": 47.86,
+     "direction": "toes up",
+     "moving_part": "foot_assembly_2/foot_side",
+     "fixed_part": "knee_and_ankle_assembly_4/left_knee_to_ankle_right_sheet",
+     "lever_mm": 24.4,
+     "deg_per_0p2mm": 0.47,
+     "trust": "A",
+     "note": "foot side plate against the end of the shank sheets; rigid"
+    },
+    "minus": {
+     "stop_deg": -65.28,
+     "direction": "toes down",
+     "moving_part": "foot_assembly_2/foot_side",
+     "fixed_part": "knee_and_ankle_assembly_4/left_knee_to_ankle_right_sheet",
+     "lever_mm": 24.4,
+     "deg_per_0p2mm": 0.47,
+     "trust": "A",
+     "note": "foot side plate against the end of the shank sheets; rigid"
+    },
+    "span_deg": 113.14,
+    "midpoint_deg": -8.71
+   }
+  }
+ },
+ "source": "stop_survey/make_report.py: fcl sweep of the creator's full-resolution URDF (printed parts, STS3215 cases, horns) at the straight pose, 2026-12-06. Angles are MuJoCo model degrees from the straight pose; trust A = rigid on rigid, B = edge/rounded nose, C = flexible cover."
+}

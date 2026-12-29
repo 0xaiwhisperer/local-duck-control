@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TNKR Duck">
+<meta name="theme-color" content="#FAF5EF">
+<link rel="manifest" href="/ui/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ui/img/duck-icon.png">
+<title>TNKR · Robot Control · Open Duck (ODC)</title>
+<link rel="stylesheet" href="/ui/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage">
+  <!-- the duck, full screen -->
+  <div id="twin">
+    <canvas id="twinCanvas"></canvas>
+    <div class="twin-load" id="twinLoad"><div class="spin"></div><span>Loading the duck…</span></div>
+  </div>
+
+  <!-- top left: identity + state -->
+  <div id="topOrn" class="orn">
+    <img class="mark" src="/ui/img/LOGOR.svg" alt="tnkr">
+    <span class="sep"></span>
+    <span class="title"><b>Robot Control</b><small>open duck mini · ODC walk</small></span>
+    <span id="conn" class="pill"><span class="dot"></span><span>…</span></span>
+    <span id="state" class="pill"><span class="dot"></span><span>…</span></span>
+  </div>
+
+  <!-- top right: safety, always in reach -->
+  <div id="safetyOrn" class="orn">
+    <button id="freeze" class="tb" disabled title="Freeze: the walk holds still, motors stay on (gamepad X, Space)">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>Freeze</span></button>
+    <button id="stop" title="STOP: end the walk or stand; the legs go limp, so hold the duck (gamepad B, Esc)">STOP</button>
+  </div>
+
+  <!-- live readout -->
+  <div id="hud" class="orn">
+    <span id="twinBadge" class="badge">○ …</span>
+    <span class="kvs"><i>pitch</i><b id="tPitch">–</b><i>roll</i><b id="tRoll">–</b><i class="wide">cmd</i><b id="tCmd" class="wide">–</b></span>
+  </div>
+  <div id="driveWarn"></div>
+
+  <!-- left: the tab rail; each tab opens a window over the duck -->
+  <nav id="tabs" class="orn">
+    <button data-p="pol" title="Policy"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><span class="tip">Policy</span></button>
+    <button data-p="head" title="Head"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="10" cy="9" r="1" fill="currentColor" stroke="none"/><path d="M14 11.5h5.5l-2 2h-3.5"/><path d="M9 16v4h6v-4"/></svg><span class="tip">Head</span></button>
+    <button data-p="follow" title="Follow the ball"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M8.5 6.5c2 1 5 1 7 0M6.3 11.5c3.5 1.6 7.9 1.6 11.4 0"/><path d="M7 21h10"/></svg><span class="tip">Follow the ball</span></button>
+    <button data-p="ant" title="Antennas"><svg class="ic" viewBox="0 0 24 24"><path d="M9 20V9L6 3M15 20V9l3-6"/><circle cx="6" cy="3" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="3" r="1.2" fill="currentColor" stroke="none"/><path d="M6 20h12"/></svg><span class="tip">Antennas</span></button>
+    <button data-p="led" title="LEDs"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="tip">LEDs</span></button>
+    <button data-p="bal" title="Balance &amp; IMU"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 13.5l17-3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg><span class="tip">Balance &amp; IMU</span></button>
+    <button data-p="pad" title="Gamepad"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="10" rx="5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.8" r="0.9" fill="currentColor" stroke="none"/></svg><span class="tip">Gamepad</span></button>
+    <button data-p="sys" title="System"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="tip">System</span></button>
+  </nav>
+
+  <div id="winShade"></div>
+  <div id="win" class="orn">
+    <div class="win-head"><h2 id="winTitle">Head</h2><button id="winClose" title="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div class="win-body">
+
+      <section class="tab" id="p-pol" data-title="Policy" data-center>
+        <div class="polnow" id="polNow"></div>
+        <div class="row" id="polJumpRow" hidden><button class="btn big primary" id="polJump">Jump!</button></div>
+        <div class="polfilter" id="polFilter">
+          <button data-k="all" class="on">All</button><button data-k="walk">Walk</button><button data-k="step">Step</button><button data-k="jump">Jump</button><button data-k="dance">Dance</button><button data-k="puppet">Balance</button>
+        </div>
+        <div class="pollist" id="polList"><p class="hint">loading…</p></div>
+        <button class="ledpower soft" id="polNoImu" role="switch" aria-checked="false"><span class="lp-t"><b>Run without IMU</b><small id="polNoImuInfo">off: trained policies see the real IMU</small></span><span class="toggle"><i></i></span></button>
+        <div class="polgo">
+          <button class="btn big primary" id="polRun">Load and run</button>
+        </div>
+        <p class="hint" id="polHint">Pick a policy, then <b>Load and run</b> with someone holding the duck. Trained policies run as they were tuned in the TNKR runtime (amplitude, smoothing, soft start, leg stiffness); the ankle and neck lean apply to every policy.</p>
+      </section>
+
+      <section class="tab" id="p-head" data-title="Head">
+        <p class="hint">Offsets on top of the walk's own head pose. They move the head while the walk runs.</p>
+        <div class="lookpad" id="lookPad"><div class="knob"></div><span class="lx">turn</span><span class="ly">tilt</span></div>
+        <div id="headSliders"></div>
+        <h3>Head speed</h3>
+        <div class="sl"><label>Max speed</label><button class="nb" data-hs="-20">−</button><input id="hSpeed" type="range" min="30" max="400" step="10" value="120"><button class="nb" data-hs="20">+</button><span class="v" id="hSpeedV">120°/s</span></div>
+        <p class="hint" id="hSpeedInfo">How fast the walk lets the head move. Faster is snappier but shakes the body more. Saved, and live while walking.</p>
+        <div class="row"><button class="btn" id="headCenter">Centre the head</button></div>
+      </section>
+
+      <section class="tab" id="p-follow" data-title="Follow the ball">
+        <div class="row" style="margin-top:0"><button class="btn big" id="followBtn">Follow: off</button></div>
+        <h3>3D ball</h3>
+        <p class="hint">A ball in the 3D view: roll it with the left stick (or W A S D) and the duck chases it. With the legs limp only the 3D duck chases it; while walking, the real duck does.</p>
+        <div class="row"><button class="btn" id="ball3dBtn">3D ball: off</button><button class="btn" id="ballFrontBtn">Ball in front of the duck</button></div>
+        <h3>Real ball · phone camera</h3>
+        <p class="hint">The duck has no camera, so the phone is its eye: strap it to the duck facing forward, start the camera, then tap the ball in the picture to teach its colour. The ball it sees shows in green in the 3D view.</p>
+        <div class="row"><button class="btn" id="camBtn">Start camera</button><span class="swatch" id="sw" title="ball colour"></span><span class="hint" id="ballInfo" style="margin:0">camera off</span></div>
+        <div class="kv"><span>state</span><span id="fState">off</span><span>ball</span><span id="fBall">–</span><span>output</span><span id="fOut">–</span></div>
+        <p class="hint">It faces the ball with its head, turns its body when the ball is off to the side, and walks to it until it is near. Your sticks always win. Needs a running walk.</p>
+        <h3>Camera</h3>
+        <div class="sl"><label>Colour match</label><button class="nb" data-n="tol:-2">−</button><input id="tol" type="range" min="4" max="40" value="14"><button class="nb" data-n="tol:2">+</button><span class="v" id="tolV">14</span></div>
+        <div class="sl"><label>Min. size</label><button class="nb" data-n="minpx:-10">−</button><input id="minpx" type="range" min="10" max="400" step="10" value="40"><button class="nb" data-n="minpx:10">+</button><span class="v" id="minpxV">40</span></div>
+        <div class="sl"><label>Camera FOV</label><button class="nb" data-n="fov:-1">−</button><input id="fov" type="range" min="40" max="100" value="66"><button class="nb" data-n="fov:1">+</button><span class="v" id="fovV">66°</span></div>
+        <div class="row"><label class="lab">Phone is on the</label><select id="mount"><option value="body">body (back / chest)</option><option value="head">head (turns with it)</option></select></div>
+        <h3>Follower</h3>
+        <div id="followParams"></div>
+      </section>
+
+      <section class="tab" id="p-ant" data-title="Antennas">
+        <p class="hint">They move while the walk runs (they share its servo bus).</p>
+        <h3>Mood</h3><div class="chips" id="moods"></div>
+        <h3>Play once</h3><div class="chips" id="anims"></div>
+        <h3>By hand</h3>
+        <div class="sl"><label>Left</label><button class="nb" data-a="left:-0.1">−</button><input id="antL" type="range" min="-1" max="1" step="0.05" value="0"><button class="nb" data-a="left:0.1">+</button><span class="v" id="antLV">0</span></div>
+        <div class="sl"><label>Right</label><button class="nb" data-a="right:-0.1">−</button><input id="antR" type="range" min="-1" max="1" step="0.05" value="0"><button class="nb" data-a="right:0.1">+</button><span class="v" id="antRV">0</span></div>
+        <div class="sl"><label>Energy</label><span></span><input id="antE" type="range" min="0.2" max="2" step="0.1" value="1"><span></span><span class="v" id="antEV">1.0</span></div>
+        <div class="row"><button class="btn" id="antCenter">Centre</button></div>
+      </section>
+
+      <section class="tab" id="p-led" data-title="Lights" data-center>
+        <div class="ledbar" id="ledBar"><i></i></div>
+        <button class="ledpower" id="ledOn" role="switch" aria-checked="false">
+          <span class="lp-t"><b>Lights</b><small id="ledInfo">connecting…</small></span><span class="toggle"><i></i></span>
+        </button>
+
+        <h3>Colour</h3>
+        <div class="swatches" id="ledSw1"></div>
+
+        <h3>Effect</h3>
+        <div class="effects" id="ledAnims"></div>
+
+        <div class="ledsl"><div class="ls-h"><span>Brightness</span><b id="ledBV">–</b></div><input id="ledB" type="range" min="0.02" max="1" step="0.01"></div>
+        <div class="ledsl"><div class="ls-h"><span>Speed</span><b id="ledSV">–</b></div><input id="ledS" type="range" min="0.2" max="6" step="0.1"></div>
+
+        <div id="ledAccent">
+          <h3>Second colour <small>for chase, theatre and comet</small></h3>
+          <div class="swatches small" id="ledSw2"></div>
+        </div>
+
+        <button class="ledpower soft" id="ledReact" role="switch" aria-checked="false">
+          <span class="lp-t"><b>Match the duck</b><small>colour follows walk, freeze and follow</small></span><span class="toggle"><i></i></span>
+        </button>
+        <input type="color" id="ledC1" hidden><input type="color" id="ledC2" hidden>
+      </section>
+
+      <section class="tab" id="p-bal" data-title="Balance &amp; IMU">
+        <h3>Balance (live while walking)</h3>
+        <div class="sl"><label>IMU bias</label><button class="nb" data-b="imu_bias_deg:-0.5">−</button><input id="bias" type="range" min="-10" max="10" step="0.5" value="0"><button class="nb" data-b="imu_bias_deg:0.5">+</button><span class="v" id="biasV">0°</span></div>
+        <p class="hint">+ makes a level duck feel nose-down, so it leans back. Saved at once.</p>
+        <div class="sl"><label>Ankle lean</label><button class="nb" data-b="ankle_back_deg:-0.5">−</button><input id="ank" type="range" min="-10" max="10" step="0.5" value="0"><button class="nb" data-b="ankle_back_deg:0.5">+</button><span class="v" id="ankV">0°</span></div>
+        <p class="hint">+ tips both ankles toes-down. Live for this walk until saved.</p>
+        <div class="sl"><label>Neck lean</label><button class="nb" data-b="neck_back_deg:-1">−</button><input id="neck" type="range" min="-15" max="15" step="1" value="0"><button class="nb" data-b="neck_back_deg:1">+</button><span class="v" id="neckV">0°</span></div>
+        <p class="hint">+ tilts the neck back, moving the head's weight behind the feet so a duck that falls forward leans back. − tilts it forward. Live while walking; head moves still work on top of it.</p>
+        <div class="sl"><label>Hip pitch</label><button class="nb" data-b="hip_pitch_deg:-0.5">−</button><input id="hip" type="range" min="-10" max="10" step="0.5" value="0"><button class="nb" data-b="hip_pitch_deg:0.5">+</button><span class="v" id="hipV">0°</span></div>
+        <p class="hint">Both hips together. + bends the hips further (the trunk tips forward over the feet); − straightens them (the trunk leans back).</p>
+        <div class="sl"><label>Knee bend</label><button class="nb" data-b="knee_bend_deg:-0.5">−</button><input id="knee" type="range" min="-10" max="10" step="0.5" value="0"><button class="nb" data-b="knee_bend_deg:0.5">+</button><span class="v" id="kneeV">0°</span></div>
+        <p class="hint">Both knees together. + bends them more (the duck sits lower); − straightens them (taller). All leans are live for this walk or policy run until saved; set small steps, a degree or two at a time.</p>
+        <div class="row"><button class="btn" id="saveAnk">Save leg + neck leans</button><span class="hint" id="balMsg"></span></div>
+        <h3>Push recovery · IMU sensitivity</h3>
+        <button class="ledpower" id="sensOn" role="switch" aria-checked="false"><span class="lp-t"><b>Boost IMU sensitivity</b><small id="sensInfo">off: the policy sees the raw IMU</small></span><span class="toggle"><i></i></span></button>
+        <div class="effects sens-presets" id="sensPresets">
+          <button class="fx" data-sp="gentle"><span class="i">◔</span>Gentle</button>
+          <button class="fx" data-sp="medium"><span class="i">◑</span>Medium</button>
+          <button class="fx" data-sp="strong"><span class="i">●</span>Strong</button>
+        </div>
+        <div class="sl"><label>Gyro gain</label><button class="nb" data-s="gyro_scale:-0.05">−</button><input id="s_gyro_scale" type="range" min="0.5" max="2" step="0.05"><button class="nb" data-s="gyro_scale:0.05">+</button><span class="v" id="sv_gyro_scale"></span></div>
+        <div class="sl"><label>Tilt boost</label><button class="nb" data-s="tilt_boost_deg:-1">−</button><input id="s_tilt_boost_deg" type="range" min="0" max="20" step="1"><button class="nb" data-s="tilt_boost_deg:1">+</button><span class="v" id="sv_tilt_boost_deg"></span></div>
+        <div class="sl"><label>Boost from</label><button class="nb" data-s="tilt_boost_knee_deg:-1">−</button><input id="s_tilt_boost_knee_deg" type="range" min="2" max="20" step="1"><button class="nb" data-s="tilt_boost_knee_deg:1">+</button><span class="v" id="sv_tilt_boost_knee_deg"></span></div>
+        <div class="sl"><label>Tilt gain</label><button class="nb" data-s="tilt_scale:-0.05">−</button><input id="s_tilt_scale" type="range" min="0.5" max="2" step="0.05"><button class="nb" data-s="tilt_scale:0.05">+</button><span class="v" id="sv_tilt_scale"></span></div>
+        <p class="hint">Applies live while walking. Gyro gain is how hard it reacts to the body starting to rotate (the main push signal). Tilt boost makes small leans look bigger so it corrects sooner; "boost from" smaller = reacts to tinier leans. The policy was trained at 1.0 and no boost: if the duck starts to wobble or vibrate, turn it down.</p>
+        <h3>Leg stiffness (servo Kp)</h3>
+        <div class="effects sens-presets" id="kpPresets">
+          <button class="fx" data-kp="30"><span class="i">30</span>Stock</button>
+          <button class="fx" data-kp="34"><span class="i">34</span>Firmer</button>
+          <button class="fx" data-kp="38"><span class="i">38</span>Stiff</button>
+        </div>
+        <div class="sl"><label>Kp</label><button class="nb" data-kpn="-1">−</button><input id="kp" type="range" min="20" max="48" step="1" value="30"><button class="nb" data-kpn="1">+</button><span class="v" id="kpV">30</span></div>
+        <p class="hint"><b id="kpRun">Applies from the next walk start.</b> The servos are set once, as the walk starts. Higher follows the policy's catching moves faster; too high moves away from how it was trained and can jitter or buzz. Go up in small steps; the head always stays soft.</p>
+        <h3>IMU level</h3>
+        <p class="hint">Stand holds the walk's crouch with live tilt. Hold the body level and still, then Set as level.</p>
+        <div class="row"><button class="btn" id="imuRead">Read</button><button class="btn primary" id="imuZero">Set as level</button><button class="btn sm" id="imuClear">Clear zero</button></div>
+        <div class="kv"><span>saved zero</span><span id="lvl">–</span><span>reading</span><span id="imuOut">–</span></div>
+      </section>
+
+      <section class="tab" id="p-pad" data-title="Gamepad">
+        <p class="hint" id="padLine">Bluetooth gamepad: pair it with this phone, then press any button.</p>
+        <div class="kv padmap">
+          <span>Left stick</span><span>forward / back · sideways</span>
+          <span>Right stick</span><span>turn left / right, or move the head (switch above the stick)</span><span>Right stick click</span><span>switch it: turn / head</span>
+          <span>D-pad</span><span>look left / right / up / down</span>
+          <span>A</span><span>Stand, then Walk</span>
+          <span>B</span><span>STOP (legs go limp)</span>
+          <span>X</span><span>Freeze / unfreeze</span>
+          <span>Y</span><span>antenna wave</span>
+          <span>LB (hold)</span><span>sprint</span>
+          <span>RB</span><span>ball follow on / off</span>
+          <span>Start</span><span>centre the head</span>
+        </div>
+        <p class="hint">The on-screen sticks move with the gamepad's sticks. Keyboard: W A S D move · Q E turn · arrows look · Space freeze · Esc STOP.</p>
+      </section>
+
+      <section class="tab" id="p-sys" data-title="System">
+        <div class="kv"><span>servo board</span><span id="sPort">–</span><span>config</span><span id="sCfg">–</span><span>calibrated</span><span id="sCal">–</span></div>
+        <div class="row"><label class="lab">Policy</label><b id="sPol" class="mono">–</b><button class="btn sm" id="sPolBtn">Change</button></div>
+        <div id="holders"></div>
+        <p class="hint">Separate runtime in <code>~/odc</code>; the old TNKR runtime must be stopped (<code>sudo systemctl stop tnkr-robot</code>). Classic one-page controller: <a href="/walk">/walk</a>.</p>
+        <p class="hint" id="secureHint"></p>
+        <h3>Walk log</h3><pre class="log" id="log"></pre>
+      </section>
+    </div>
+  </div>
+
+  <!-- the phone camera, small over the duck while it runs; tap the ball in it to teach its colour -->
+  <div id="cam" class="cam" hidden><video id="vid" playsinline muted></video><canvas id="ov"></canvas><div class="msg" id="camMsg">tap the ball</div></div>
+
+  <!-- the sticks, over the duck -->
+  <div id="sticks">
+    <div class="stick" id="stickL"><div class="knob"></div><span class="lbl">move</span></div>
+    <div class="stickcol">
+      <button class="rmode" id="rMode" role="switch" aria-checked="false" title="Right stick: turn the duck, or puppet its head (gamepad: press the right stick)">
+        <span data-m="turn"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg>Turn</span><span data-m="head"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="11" r="6.5"/><circle cx="14.5" cy="10" r="1.3"/><path d="M18 12.5h3"/></svg>Head</span>
+      </button>
+      <div class="stick" id="stickR"><div class="knob"></div><span class="lbl">turn</span></div>
+    </div>
+  </div>
+
+  <!-- bottom: the main actions -->
+  <div id="toolbar" class="orn">
+    <button class="tb act" id="standBtn" title="Stand: ease into the walk's crouch and hold (gamepad A)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M6 21h12"/><path d="M8 8l4-4 4 4"/></svg><span>Stand</span></button>
+    <button class="tb act primary" id="walkBtn" title="Walk: start the walking policy (gamepad A when standing)"><svg class="ic" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6 3 3v3M8 11l3-3 3 2 3 1M12 8l-1 7"/></svg><span>Walk</span></button>
+    <span class="divider"></span>
+    <button class="tb" id="sprintBtn" title="Hold for the faster step frequency (gamepad LB)"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Sprint</span></button>
+    <button class="tb" id="ballBtn" title="3D ball: roll a ball with the left stick for the duck to follow"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M6 9.5c3.5 2 8.5 2 12 0M6 14.5c3.5-2 8.5-2 12 0"/></svg><span>Ball</span></button>
+    <button class="tb" id="followQuick" title="Follow the ball on / off (gamepad RB)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none"/></svg><span>Follow</span></button>
+    <button class="tb" id="twinView" title="Camera view"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/></svg><span>chase</span></button>
+    <button class="tb" id="moreBtn" title="More"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+    <div id="moreMenu" class="orn qmenu" hidden>
+      <h3>Drive</h3>
+      <div class="sl two"><label>Max speed</label><input id="speed" type="range" min="0.2" max="1" step="0.05" value="0.6"><span class="v" id="speedV">60%</span></div>
+      <h3>View</h3>
+      <button class="mi" id="twinTrail">Footprints</button>
+      <button class="mi" id="twinReset">Bring the duck back to the middle</button>
+      <button class="mi" id="twinFull">Full screen</button>
+      <button class="mi" id="sticksBtn">On-screen sticks</button>
+    </div>
+  </div>
+</main>
+<div id="toast"></div>
+<script type="module" src="/ui/app.js"></script>
+<script type="module" src="/ui/twin.js"></script>
+</body>
+</html>

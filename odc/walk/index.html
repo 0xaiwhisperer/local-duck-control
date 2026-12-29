@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Duck · Walk</title>
+<style>
+  :root { --bg:#000; --panel:#111; --line:#2a2a2a; --text:#eee; --dim:#8a8a8a; --accent:#ff7a1a; --ok:#3ecf6a; --stop:#e5372f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; align-items:center; gap:14px; padding:14px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  header h1 span { color:var(--accent); }
+  #conn { color:var(--dim); font-size:13px; margin-left:auto; }
+  #estop { background:var(--stop); color:#fff; border:0; border-radius:10px; padding:10px 22px; font-weight:700; font-size:15px; cursor:pointer; }
+  main { display:grid; grid-template-columns: minmax(300px, 420px) 1fr; gap:18px; padding:18px 20px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:14px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  button.main { background:var(--accent); color:#000; border:0; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; font-size:15px; }
+  button.main:disabled { opacity:.35; cursor:default; }
+  select, input[type=range] { accent-color:var(--accent); }
+  select { background:#000; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; border:1px solid var(--line); font-size:13px; }
+  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.bad { color:var(--stop); border-color:var(--stop); } .pill.warn { color:var(--accent); border-color:var(--accent); }
+  .pad { display:grid; grid-template-columns:repeat(3, 76px); grid-template-rows:repeat(3, 76px); gap:8px; justify-content:center; margin:14px 0 6px; user-select:none; touch-action:none; }
+  .pad button { background:#000; color:var(--text); border:1px solid var(--line); border-radius:14px; font-size:13px; cursor:pointer; }
+  .pad button.on { border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+  .pad button:disabled { opacity:.3; }
+  .hint { color:var(--dim); font-size:13px; }
+  .warnbox { border:1px solid var(--accent); color:var(--accent); border-radius:10px; padding:10px 12px; font-size:13px; margin:8px 0; }
+  pre { background:#000; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:12px; color:#bbb; height:420px; overflow:auto; margin:0; white-space:pre-wrap; }
+  .kv { color:var(--dim); font-size:13px; } .kv b { color:var(--text); font-weight:500; }
+  button.nb { background:#000; color:var(--accent); border:1px solid var(--line); border-radius:8px; width:34px; height:30px; font-size:18px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Open Duck · <span>Walk</span></h1>
+  <span id="conn">connecting…</span>
+  <button id="estop" onclick="stopWalk()">STOP</button>
+</header>
+<main>
+  <div>
+    <div class="card">
+      <h2>Walk</h2>
+      <div class="row"><span>Status</span> <span id="state" class="pill">…</span> <span id="uptime" class="hint"></span></div>
+      <div class="row"><span>Servo board</span> <span id="port" class="pill">…</span></div>
+      <div id="holders"></div>
+      <div id="calwarn"></div>
+      <div class="row">
+        <select id="model"></select>
+        <button class="main" id="startBtn" onclick="startWalk()">Start walk</button>
+      </div>
+      <p class="hint">Start: the duck lifts into its crouch and starts stepping in place. Hold it, or have it on the floor with someone next to it. STOP (top right, or Space) ends the walk and the runtime releases the servos.</p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>Drive</h2>
+      <div class="row"><span class="hint">Speed</span><input id="speed" type="range" min="0.2" max="1" step="0.1" value="0.5"><span id="speedv" class="hint">50%</span></div>
+      <div class="pad">
+        <button data-k="q">turn ◀<br>Q</button><button data-k="w">forward<br>W</button><button data-k="e">turn ▶<br>E</button>
+        <button data-k="a">left<br>A</button><button disabled></button><button data-k="d">right<br>D</button>
+        <span></span><button data-k="s">back<br>S</button><span></span>
+      </div>
+      <p class="hint" style="text-align:center">Hold a button or key. Let go and the duck steps in place. <span id="cmd"></span></p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>Balance (live while walking)</h2>
+      <p class="hint" style="margin-top:0">Falls forward? Nudge in small steps (0.5–1°) and watch a few strides before the next one.</p>
+      <div class="row"><b style="min-width:150px">IMU pitch bias</b>
+        <button class="nb" onclick="nudge('imu_bias_deg',-0.5)">−</button>
+        <input id="bias" type="range" min="-10" max="10" step="0.5" value="0" style="flex:1">
+        <button class="nb" onclick="nudge('imu_bias_deg',0.5)">+</button>
+        <span id="biasv" class="pill">0°</span></div>
+      <p class="hint">+ makes a level duck feel slightly nose-down, so the policy leans and steps back. Saved in the config right away (on top of the IMU level). Usually the first thing to try: +2° to +5°.</p>
+      <div class="row"><b style="min-width:150px">Ankle lean-back</b>
+        <button class="nb" onclick="nudge('ankle_back_deg',-0.5)">−</button>
+        <input id="ank" type="range" min="-10" max="10" step="0.5" value="0" style="flex:1">
+        <button class="nb" onclick="nudge('ankle_back_deg',0.5)">+</button>
+        <span id="ankv" class="pill">0°</span></div>
+      <p class="hint">+ tips both ankles toes-down, moving the body back over the feet. Live only for this walk (a new walk starts at 0) until you press <b>Save ankle trim</b>.</p>
+      <div class="row"><button class="main" id="saveAnk" onclick="saveAnk()">Save ankle trim</button><span id="balMsg" class="hint"></span></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>Stand &amp; IMU level</h2>
+      <p class="hint" style="margin-top:0"><b>Stand</b> eases the legs from where they are into the walk's crouch over 3 s and holds it (the head goes to centre too). Support the duck. <b>Release</b> or STOP lets the legs go limp. <b>Start walk</b> while standing takes over without dropping.</p>
+      <div class="row">
+        <button class="main" id="standBtn" onclick="standStart()">Stand</button>
+        <button id="relBtn" onclick="standStop()" style="background:#000;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer">Release</button>
+        <span id="standSt" class="pill">idle</span>
+      </div>
+      <div id="live" class="kv" style="margin:6px 0 10px"></div>
+      <p class="hint">With the duck held still and its body level as it should be when standing: <b>Read</b> shows what the walk sees; <b>Set as level</b> saves that attitude as zero tilt (imu_level in the ODC config, backup kept).</p>
+      <div class="row"><span>Saved zero</span> <span id="lvl" class="pill">…</span></div>
+      <div class="row">
+        <button class="main" id="imuRead" onclick="imuRead()">Read</button>
+        <button class="main" id="imuZero" onclick="imuZero()">Set as level</button>
+        <button id="imuClear" onclick="imuClear()" style="background:#000;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer">Clear zero</button>
+      </div>
+      <div id="imuOut" class="kv"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Walk log</h2>
+    <div class="kv" id="cfg"></div>
+    <pre id="log"></pre>
+  </div>
+</main>
+<script>
+const LIM = {vx:0.15, vy:0.2, wz:1.0};
+const held = new Set();
+let S = null, sending = null;
+const $ = id => document.getElementById(id);
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function vel() {
+  const k = +$('speed').value;
+  let vx = 0, vy = 0, wz = 0;
+  if (held.has('w')) vx += LIM.vx; if (held.has('s')) vx -= LIM.vx;
+  if (held.has('a')) vy += LIM.vy; if (held.has('d')) vy -= LIM.vy;
+  if (held.has('q')) wz += LIM.wz; if (held.has('e')) wz -= LIM.wz;
+  return {vx: vx*k, vy: vy*k, wz: wz*k};
+}
+function pushCmd() { const v = vel(); $('cmd').textContent = `vx ${v.vx.toFixed(2)} · vy ${v.vy.toFixed(2)} · wz ${v.wz.toFixed(2)}`; api('/api/cmd', v).catch(()=>{}); }
+// Keep writing while anything is held (the runtime zeroes commands after 2 s without a write).
+function setHeld(k, on) {
+  if (on) held.add(k); else held.delete(k);
+  document.querySelectorAll('.pad button[data-k]').forEach(b => b.classList.toggle('on', held.has(b.dataset.k)));
+  pushCmd();
+  if (held.size && !sending) sending = setInterval(pushCmd, 150);
+  if (!held.size && sending) { clearInterval(sending); sending = null; }
+}
+document.querySelectorAll('.pad button[data-k]').forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); setHeld(b.dataset.k, true); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev => b.addEventListener(ev, () => setHeld(b.dataset.k, false)));
+});
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  if (e.code === 'Space') { e.preventDefault(); stopWalk(); return; }
+  const k = e.key.toLowerCase(); if ('wasdqe'.includes(k) && k.length === 1) setHeld(k, true);
+});
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if ('wasdqe'.includes(k) && k.length === 1) setHeld(k, false); });
+addEventListener('blur', () => { held.clear(); setHeld('', false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { held.clear(); setHeld('', false); } });
+$('speed').oninput = () => { $('speedv').textContent = Math.round($('speed').value*100) + '%'; };
+
+async function startWalk() {
+  $('startBtn').disabled = true;
+  try { await api('/api/start', {model: $('model').value}); } catch (e) { alert(e.message); }
+  poll();
+}
+async function stopWalk() { held.clear(); setHeld('', false); try { await api('/api/stop', {}); } catch (e) {} poll(); }
+
+const fmt = d => `pitch <b>${d.pitch.toFixed(1)}°</b> (nose down +) · roll <b>${d.roll.toFixed(1)}°</b> (right down +) · tilt <b>${d.tilt.toFixed(1)}°</b>`;
+function imuBusy(on, msg) { ['imuRead','imuZero','imuClear'].forEach(id => $(id).disabled = on || (S && S.walking)); if (msg !== undefined) $('imuOut').innerHTML = msg; }
+function showImu(d) {
+  let h = `<div>raw IMU: ${fmt(d)} · ${d.norm.toFixed(2)} m/s² · spread ${d.spread.toFixed(2)}</div>`;
+  if (d.corrected) h += `<div>walk sees (with saved zero): ${fmt(d.corrected)}</div>`;
+  else h += `<div>no zero saved: the walk sees the raw reading</div>`;
+  return h;
+}
+async function imuRead() {
+  imuBusy(true, 'reading (about 3 s), keep the duck still…');
+  try { imuBusy(false, showImu(await api('/api/imu'))); } catch (e) { imuBusy(false, `<span style="color:var(--stop)">${e.message}</span>`); }
+}
+async function imuZero() {
+  imuBusy(true, 'measuring (about 4 s), keep the duck still…');
+  try {
+    const r = await api('/api/imu/zero', {});
+    imuBusy(true, `saved: was pitch ${r.imu_level.pitch_deg}°, roll ${r.imu_level.roll_deg}° — checking…`);
+    const d = await api('/api/imu');
+    imuBusy(false, `<div style="color:var(--ok)">zero saved (${r.imu_level.tilt_deg}° corrected)</div>` + showImu(d));
+  } catch (e) { imuBusy(false, `<span style="color:var(--stop)">${e.message}</span>`); }
+  poll();
+}
+async function imuClear() {
+  imuBusy(true, '');
+  try { await api('/api/imu/clear', {}); imuBusy(false, 'zero cleared: the walk uses the IMU as mounted'); } catch (e) { imuBusy(false, `<span style="color:var(--stop)">${e.message}</span>`); }
+  poll();
+}
+
+// Balance: the page holds the value the user is setting; the poll only fills it in when idle.
+const balIds = {imu_bias_deg: ['bias','biasv'], ankle_back_deg: ['ank','ankv']};
+let balTouched = 0;
+async function sendBal(key, v) {
+  balTouched = Date.now();
+  v = Math.max(-10, Math.min(10, Math.round(v*2)/2));
+  $(balIds[key][0]).value = v; $(balIds[key][1]).textContent = (v>0?'+':'') + v + '°';
+  try { await api('/api/balance', {[key]: v}); $('balMsg').textContent = ''; }
+  catch (e) { $('balMsg').innerHTML = `<span style="color:var(--stop)">${e.message}</span>`; }
+}
+function nudge(key, d) { sendBal(key, +$(balIds[key][0]).value + d); }
+let balTimer = {};
+Object.keys(balIds).forEach(key => {
+  const el = $(balIds[key][0]);
+  el.oninput = () => { balTouched = Date.now(); $(balIds[key][1]).textContent = (+el.value>0?'+':'') + el.value + '°';
+    clearTimeout(balTimer[key]); balTimer[key] = setTimeout(() => sendBal(key, +el.value), 250); };
+});
+async function saveAnk() {
+  try { await api('/api/balance/save_ankles', {}); $('balMsg').innerHTML = '<span style="color:var(--ok)">ankle trim saved to the config</span>'; }
+  catch (e) { $('balMsg').innerHTML = `<span style="color:var(--stop)">${e.message}</span>`; }
+  poll();
+}
+
+async function standStart() {
+  $('standBtn').disabled = true;
+  try { await api('/api/stand/start', {}); } catch (e) { alert(e.message); }
+  poll();
+}
+async function standStop() { try { await api('/api/stand/stop', {}); } catch (e) {} poll(); }
+
+async function poll() {
+  try { S = await api('/api/status'); $('conn').textContent = 'live'; $('conn').style.color = ''; }
+  catch (e) { $('conn').textContent = 'not answering, values are old'; $('conn').style.color = 'var(--stop)'; return; }
+  $('state').textContent = S.walking ? 'walking' : (S.exit_code !== null ? `stopped (exit ${S.exit_code})` : 'stopped');
+  $('state').className = 'pill ' + (S.walking ? 'warn' : '');
+  $('uptime').textContent = S.walking ? S.uptime.toFixed(0) + ' s' : '';
+  const ours = S.walking && S.holders.length && S.holders.every(h => h.pid === S.pid);
+  $('port').textContent = !S.port ? 'not found' : (!S.holders.length ? 'free' : ours ? 'held by this walk' : 'in use');
+  $('port').className = 'pill ' + (!S.port ? 'bad' : (!S.holders.length || ours) ? 'ok' : 'bad');
+  $('holders').innerHTML = (!ours && S.holders.length) ? `<div class="warnbox">In use by ${S.holders.map(h => h.cmd.replace(/</g,'&lt;')).join('<br>')}<br>Old runtime: <code>sudo systemctl stop tnkr-robot</code>. Calibration wizard: E-STOP, then <code>~/odc/odc.sh stop</code>.</div>` : '';
+  $('calwarn').innerHTML = S.calibrated_by_wizard ? '' : `<div class="warnbox">${S.config} has not been written by the calibration wizard yet (no servo_ids). Calibrate first: <code>~/odc/odc.sh calib</code>, port 5002.</div>`;
+  const sel = $('model');
+  if (sel.options.length !== S.models.length) sel.innerHTML = S.models.map(m => `<option>${m}</option>`).join('');
+  const standOwns = S.standing && S.holders.every(h => h.pid === S.stand_pid);
+  $('startBtn').disabled = S.walking || !S.port || (S.holders.length > 0 && !standOwns);
+  document.querySelectorAll('.pad button[data-k]').forEach(b => b.disabled = !S.walking);
+  $('cfg').innerHTML = `config <b>${S.config}</b>`;
+  if (S.balance && Date.now() - balTouched > 1500) {
+    for (const key of Object.keys(balIds)) {
+      const v = S.balance[key] ?? 0;
+      $(balIds[key][0]).value = v; $(balIds[key][1]).textContent = (v>0?'+':'') + v + '°';
+    }
+  }
+  $('saveAnk').disabled = !S.balance || !S.balance.ankle_back_deg;
+  const st = S.stand;
+  $('standSt').textContent = S.standing ? (st && st.phase || 'starting') : (st ? (st.phase || 'idle') : 'idle');
+  $('standSt').className = 'pill ' + (S.standing ? (st && st.phase === 'holding' ? 'ok' : 'warn') : (st && st.error ? 'bad' : ''));
+  $('standBtn').disabled = S.standing || S.walking || !S.port || (S.holders.length > 0);
+  $('relBtn').disabled = !S.standing;
+  let lv = '';
+  if (st && st.error) lv += `<div style="color:var(--stop)">${st.error.replace(/</g,'&lt;')}</div>`;
+  if (S.standing && st && st.raw) {
+    lv += `<div>live raw IMU: ${fmt(st.raw)}</div>`;
+    lv += st.corrected ? `<div>walk sees: ${fmt(st.corrected)}</div>` : `<div>no zero saved: the walk sees the raw reading</div>`;
+  }
+  $('live').innerHTML = lv;
+  const L = S.imu_level;
+  $('lvl').textContent = L ? `pitch ${L.pitch_deg}° · roll ${L.roll_deg}°` : 'none';
+  $('lvl').className = 'pill ' + (L ? 'ok' : '');
+  ['imuRead','imuZero','imuClear'].forEach(id => { if (S.walking) $(id).disabled = true; else if ($(id).disabled && !$('imuOut').textContent.includes('…')) $(id).disabled = false; });
+  const lg = $('log'); const atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 20;
+  lg.textContent = S.log.join('\n'); if (atEnd) lg.scrollTop = lg.scrollHeight;
+}
+poll(); setInterval(poll, 700);
+</script>
+</body>
+</html>

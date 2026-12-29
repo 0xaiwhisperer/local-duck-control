@@ -1,0 +1,20 @@
+# secrets and per-robot state
+*.pem
+*.key
+.env*
+/duck_config.json
+duck_config.json.bak*
+policy_select.json
+policy_opts.json
+imu_calib_data.pkl
+calib_state/
+# generated
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.bak*
+.staged/
+.backup-*/
+policy_runs/
+removed_policies/

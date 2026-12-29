@@ -1,0 +1,6 @@
+# Enough for a laptop with the fake robot (python server.py --fake) and the self-test.
+flask>=3.0
+
+# On the robot's Raspberry Pi nothing else is installed from here: the app runs inside the
+# Open Duck Mini runtime's own Python environment (rustypot, pypot, mini_bdx_runtime) plus flask.
+# Optional, laptop only, for sim_compare.py / export_model.py / render_clips.py: numpy, mujoco, pillow.

@@ -1,0 +1,316 @@
+"""
+Raw IMU driver for the BNO055 sensor.
+
+Provides raw gyroscope and accelerometer readings (as opposed to imu.py which
+provides fused quaternion orientation).  Runs a background thread that polls
+the sensor at a configurable frequency and exposes the latest reading via
+get_data().
+
+Calibration flow (calibrate=True):
+  1. Switch to NDOF_MODE (uses all sensors for full calibration).
+  2. Block until the BNO055 reports fully calibrated on all subsystems
+     (calibration_status returns (3, 3, 3, 3) for sys, gyro, accel, mag).
+  3. Read the computed offsets for accelerometer, gyroscope, and magnetometer.
+  4. Save offsets to 'imu_calib_data.pkl' and exit.
+
+Normal operation (calibrate=False):
+  - If 'imu_calib_data.pkl' exists, load saved offsets, briefly enter
+    CONFIG_MODE to write them into the sensor, then switch back to NDOF_MODE.
+  - If no calibration file exists, run uncalibrated (offsets default to zero).
+"""
+
+import adafruit_bno055
+import board
+import busio
+import numpy as np
+import os
+import pickle
+
+from queue import Empty, Full, Queue
+from threading import Thread
+import time
+
+
+def _imu_reversed_from_config():
+    """duck_config.json "imu_reversed" (default False)."""
+    try:
+        import json
+        with open(os.path.expanduser(os.environ.get("DUCK_CONFIG", "~/duck_config.json"))) as f:
+            return bool(json.load(f).get("imu_reversed", False))
+    except Exception:
+        return False
+
+
+# TODO filter spikes
+class Imu:
+    def __init__(
+        self, sampling_freq, user_pitch_bias=0, calibrate=False, upside_down=True,
+        reversed_mount=None,
+    ):
+        self.sampling_freq = sampling_freq
+        self.calibrate = calibrate
+
+        # Initialize I2C bus and BNO055 sensor
+        i2c = busio.I2C(board.SCL, board.SDA)
+        self.imu = adafruit_bno055.BNO055_I2C(i2c)
+
+        # NDOF_MODE fuses accel + gyro + magnetometer for absolute orientation.
+        # Other modes are available but commented out for reference.
+        self.imu.mode = adafruit_bno055.NDOF_MODE
+        print("[IMU MODE]: NDOF_MODE (startup)")
+
+        # Remap physical axes to match the robot's coordinate frame.
+        # The BNO055 has a default axis orientation that may not match how
+        # the sensor is physically mounted on the robot.  The remap swaps
+        # X<->Y and flips sign bits depending on whether the board is
+        # mounted upside-down.
+        # Board turned 180 deg about vertical (facing the tail): flip x and y too.
+        reversed_mount = _imu_reversed_from_config() if reversed_mount is None else bool(reversed_mount)
+        if upside_down:
+            signs = [adafruit_bno055.AXIS_REMAP_NEGATIVE] * 3
+        else:
+            signs = [adafruit_bno055.AXIS_REMAP_NEGATIVE,
+                     adafruit_bno055.AXIS_REMAP_POSITIVE,
+                     adafruit_bno055.AXIS_REMAP_POSITIVE]
+        if reversed_mount:
+            flip = {adafruit_bno055.AXIS_REMAP_NEGATIVE: adafruit_bno055.AXIS_REMAP_POSITIVE,
+                    adafruit_bno055.AXIS_REMAP_POSITIVE: adafruit_bno055.AXIS_REMAP_NEGATIVE}
+            signs[0], signs[1] = flip[signs[0]], flip[signs[1]]
+        self._remap = (
+            adafruit_bno055.AXIS_REMAP_Y,
+            adafruit_bno055.AXIS_REMAP_X,
+            adafruit_bno055.AXIS_REMAP_Z,
+            *signs,
+        )
+        self._calib = None  # saved offsets, re-applied if the chip resets
+        self.imu.axis_remap = self._remap
+        print(f"[IMU] axis remap: upside_down={bool(upside_down)} reversed={reversed_mount}")
+
+        # --- Calibration mode: block until fully calibrated, save offsets, exit ---
+        if self.calibrate:
+            self.imu.mode = adafruit_bno055.NDOF_MODE
+            calibrated = self.imu.calibrated
+            while not calibrated:
+                # calibration_status returns a tuple (sys, gyro, accel, mag)
+                # each ranging from 0 (uncalibrated) to 3 (fully calibrated).
+                print("Calibration status: ", self.imu.calibration_status)
+                print("Calibrated : ", self.imu.calibrated)
+                calibrated = self.imu.calibrated
+                time.sleep(0.1)
+            print("CALIBRATION DONE")
+
+            # Read the computed sensor offsets, retrying until all are valid.
+            # The sensor registers may not be ready immediately after
+            # calibration completes, so we poll until we get real values.
+            # Keep reading until all three return real values.
+            while True:
+                offsets_accelerometer = self.imu.offsets_accelerometer
+                offsets_gyroscope = self.imu.offsets_gyroscope
+                offsets_magnetometer = self.imu.offsets_magnetometer
+                if (
+                    offsets_accelerometer is not None
+                    and offsets_gyroscope is not None
+                    and offsets_magnetometer is not None
+                ):
+                    break
+                print("Waiting for offset registers to be ready...")
+                time.sleep(0.1)
+
+            imu_calib_data = {
+                "offsets_accelerometer": offsets_accelerometer,
+                "offsets_gyroscope": offsets_gyroscope,
+                "offsets_magnetometer": offsets_magnetometer,
+            }
+            for k, v in imu_calib_data.items():
+                print(k, v)
+
+            pickle.dump(imu_calib_data, open("imu_calib_data.pkl", "wb"))
+
+            print("Saved", "imu_calib_data.pkl")
+            exit()
+
+        # --- Normal mode: restore saved calibration offsets if available ---
+        if os.path.exists("imu_calib_data.pkl"):
+            imu_calib_data = pickle.load(open("imu_calib_data.pkl", "rb"))
+            self._calib = imu_calib_data
+            # Must enter CONFIG_MODE to write offset registers.
+            # Wait 600ms after each mode switch — the BNO055 datasheet
+            # specifies this as the time needed for the sensor to be ready.
+            self.imu.mode = adafruit_bno055.CONFIG_MODE
+            print("[IMU MODE]: CONFIG_MODE (writing saved offsets)")
+            time.sleep(0.05)
+            self.imu.offsets_accelerometer = imu_calib_data["offsets_accelerometer"]
+            self.imu.offsets_gyroscope = imu_calib_data["offsets_gyroscope"]
+            self.imu.offsets_magnetometer = imu_calib_data["offsets_magnetometer"]
+            # Switch back to operating mode after writing offsets
+            self.imu.mode = adafruit_bno055.NDOF_MODE
+            print("[IMU MODE]: NDOF_MODE (offsets loaded, ready)")
+            time.sleep(0.6)
+        else:
+            print("imu_calib_data.pkl not found")
+            print("Imu is running uncalibrated")
+
+        self.x_offset = 0
+
+        # self.tare_x()
+
+        self.last_imu_data = {
+            "gyro": [0, 0, 0],
+            "accelero": [0, 0, 0],
+            "quaternion": [1.0, 0.0, 0.0, 0.0],  # w, x, y, z (identity)
+        }
+        # fused orientation for viewers/telemetry; the policy only uses gyro+accel
+        self._last_quat = [1.0, 0.0, 0.0, 0.0]
+        self._stop = False
+        self.imu_queue = Queue(maxsize=1)
+        Thread(target=self.imu_worker, daemon=True).start()
+
+    def _reinit(self):
+        """Re-apply mode, axis remap and saved offsets after a chip reset."""
+        self.imu.mode = adafruit_bno055.CONFIG_MODE
+        time.sleep(0.03)
+        self.imu.axis_remap = self._remap  # restores CONFIG_MODE afterwards
+        if self._calib:
+            self.imu.offsets_accelerometer = self._calib["offsets_accelerometer"]
+            self.imu.offsets_gyroscope = self._calib["offsets_gyroscope"]
+            self.imu.offsets_magnetometer = self._calib["offsets_magnetometer"]
+        self.imu.mode = adafruit_bno055.NDOF_MODE
+        time.sleep(0.03)
+
+    def stop(self):
+        """Stop the worker so another owner (the walk subprocess) can have the
+        BNO055's I2C to itself — same exclusivity rule as the servo bus."""
+        self._stop = True
+
+    def tare_x(self):
+        """Compute a static X-axis accelerometer offset (tare).
+
+        Collects 100 samples and waits until the standard deviation is
+        below 0.05 (i.e. the robot is stationary), then stores the mean
+        as self.x_offset to subtract from future readings.
+        """
+        print("Taring x ...")
+        x_values = []
+        num_values = 100
+        ok = False
+        while not ok:
+            x_values.append(np.array(self.imu.acceleration)[0])
+
+            x_values = x_values[-num_values:]
+
+            if len(x_values) == num_values:
+                mean = np.mean(x_values)
+                std = np.std(x_values)
+                if std < 0.05:
+                    ok = True
+                    self.x_offset = mean
+                    print("Tare x done")
+                else:
+                    print(std)
+
+            time.sleep(0.01)
+
+    def imu_worker(self):
+        """Background thread: polls gyro and accelerometer at sampling_freq.
+
+        Reads raw gyroscope and accelerometer values from the BNO055,
+        applies the X-axis tare offset, and pushes the result into a
+        single-slot queue for consumption by get_data().
+        """
+        fails, last_fix, last_log = 0, 0.0, 0.0
+        while not self._stop:
+            s = time.time()
+            why = None
+            try:
+                # Read raw tuples first so we can check for None before
+                # wrapping in np.array (which would hide the None values).
+                raw_gyro = self.imu.gyro
+                raw_accelero = self.imu.acceleration
+                if raw_gyro is None or raw_accelero is None:
+                    why = "entire reading was None (sensor not ready)"
+                elif None in raw_gyro or None in raw_accelero:
+                    why = f"partial None — gyro={raw_gyro}, accel={raw_accelero}"
+            except Exception as e:
+                why = str(e)
+
+            if why is not None:
+                # A BNO055 that browns out or glitches on the bus resets
+                # itself: it NACKs while it reboots (Errno 121), then comes
+                # back in CONFIG_MODE with default axes, where gyro/accel read
+                # None forever. Several failures in a row → re-apply setup.
+                fails += 1
+                now = time.time()
+                if now - last_log > 1.0:
+                    print(f"[IMU SKIP]: {why} (x{fails} in a row)")
+                    last_log = now
+                if fails >= 5 and now - last_fix > 0.4:
+                    last_fix = now
+                    try:
+                        self._reinit()
+                        print("[IMU RECOVER]: chip reset — re-applied NDOF mode, axis remap, offsets")
+                    except Exception as e:
+                        print("[IMU RECOVER]: failed, will retry:", e)
+                time.sleep(0.02)
+                continue
+            if fails:
+                print(f"[IMU]: readings back after {fails} failed reads")
+                fails = 0
+
+            gyro = np.array(raw_gyro).copy()
+            accelero = np.array(raw_accelero).copy()
+
+            accelero[0] -= self.x_offset
+
+            # Fused quaternion (w, x, y, z) rides along for viewers/telemetry.
+            # A failed read keeps the previous value — never skip the whole
+            # sample over it, the policy's gyro/accel must keep flowing.
+            try:
+                raw_quat = self.imu.quaternion
+                if raw_quat is not None and None not in raw_quat:
+                    self._last_quat = [float(q) for q in raw_quat]
+            except Exception:
+                pass
+
+            data = {
+                "gyro": gyro,
+                "accelero": accelero,
+                "quaternion": list(self._last_quat),
+            }
+
+            # Latest wins: drop an unread older sample instead of blocking on
+            # put(). A blocking put made the policy read a sample taken a
+            # tick or two earlier (~27 ms old at 50 Hz).
+            try:
+                self.imu_queue.get_nowait()
+            except Empty:
+                pass
+            try:
+                self.imu_queue.put_nowait(data)
+            except Full:
+                pass
+            took = time.time() - s
+            time.sleep(max(0, 1 / self.sampling_freq - took))
+
+    def get_data(self):
+        """Return the most recent IMU reading (non-blocking).
+
+        Returns a dict with 'gyro' and 'accelero' keys.  If no new data
+        is available from the worker thread, returns the previous reading.
+        """
+        try:
+            self.last_imu_data = self.imu_queue.get(False)  # non blocking
+        except Exception:
+            pass
+
+        return self.last_imu_data
+
+
+if __name__ == "__main__":
+    imu = Imu(50, upside_down=False)
+    while True:
+        data = imu.get_data()
+        # print(data)
+        print("gyro", np.around(data["gyro"], 3))
+        print("accelero", np.around(data["accelero"], 3))
+        print("---")
+        time.sleep(1 / 25)

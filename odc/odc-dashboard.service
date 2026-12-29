@@ -1,0 +1,19 @@
+[Unit]
+Description=TNKR Robot Control for the ODC walk (http :5003, https :5443). Owns no servos until Stand or Walk is pressed.
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/odc/walk
+Environment=DUCK_CONFIG=%h/odc/duck_config.json
+Environment=ODC_RUNTIME=%h/odc/runtime
+Environment=ODC_CALIB_STATE=%h/odc/calib_state
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/odc/.venv/bin/python %h/odc/walk/walk_server.py --port 5003 --https-port 5443
+Restart=on-failure
+RestartSec=5
+# SIGTERM reaches the walk/stand child too (same cgroup): it ends its own way and releases the servos.
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,1745 @@
+<?xml version="1.0"?>
+<!-- Open Duck Mini v2 with lamp head v6, lamp body and domed leg covers. -->
+<robot name="open_duck_lamp">
+  <link name="trunk_assembly">
+    <visual>
+      <origin xyz="-0.12630000000000002336 -0.025700000000000007561 0.057607885438805628286" rpy="1.570796326794896558 -1.570796326794896558 0" />
+      <geometry>
+        <mesh filename="../meshes/usb_c_charger.stl" />
+      </geometry>
+      <material name="usb_c_charger_material">
+        <color rgba="0.61568627450980395466 0.81176470588235294379 0.92941176470588238168 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.12034034238515370352 -2.7755575615628913511e-17 0.089912605778164178538" rpy="6.6215498863017844842e-16 -0.89605538457133859787 -5.1705617763838667614e-16" />
+      <geometry>
+        <mesh filename="../meshes/power_switch.stl" />
+      </geometry>
+      <material name="power_switch_material">
+        <color rgba="0.90196078431372550543 0.90196078431372550543 0.90196078431372550543 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.075202758552571302708 -0.024900000000000005462 0.029489945907002490522" rpy="1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/bms.stl" />
+      </geometry>
+      <material name="bms_material">
+        <color rgba="0.2313725490196078538 0.38039215686274507888 0.7058823529411765163 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.018999999999999683808 0 0.064890938812376189326" rpy="-3.3848262945888805998e-16 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/battery_pack_lid.stl" />
+      </geometry>
+      <material name="battery_pack_lid_material">
+        <color rgba="0.2313725490196078538 0.38039215686274507888 0.7058823529411765163 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.087109999999999535025 1.3010426069826053208e-16 0.041790938812376283995" rpy="-1.4062102177136728734e-16 2.5389959684908792913e-51 7.8060348058444099458e-33" />
+      <geometry>
+        <mesh filename="../meshes/bno055.stl" />
+      </geometry>
+      <material name="bno055_material">
+        <color rgba="0.61568627450980395466 0.81176470588235294379 0.92941176470588238168 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.018999999999999999528 -6.9388939039072283776e-18 0.06489093881237623096" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_material">
+        <color rgba="0.5999999999999999778 0.5999999999999999778 0.5999999999999999778 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.01899999999999998912 9.1072982488782372457e-18 0.06489093881237623096" rpy="-1.4062102177136726269e-16 7.6230808650822444942e-36 1.0842021724854837303e-19" />
+      <geometry>
+        <mesh filename="../meshes/trunk_bottom.stl" />
+      </geometry>
+      <material name="trunk_bottom_material">
+        <color rgba="0.18039215686274509554 0.18039215686274509554 0.18039215686274509554 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.019000000000000322187 -2.4242760576775879144e-16 0.06489093881237648076" rpy="-4.8355416892852906111e-17 5.5511151231258122844e-17 0" />
+      <geometry>
+        <mesh filename="../meshes/trunk_top.stl" />
+      </geometry>
+      <material name="trunk_top_material">
+        <color rgba="0.18039215686274509554 0.18039215686274509554 0.18039215686274509554 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.063490012619999952603 0.016499992339999228208 0.060390938152376505421" rpy="1.406210217713636142e-16 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/board.stl" />
+      </geometry>
+      <material name="board_material">
+        <color rgba="0 0.50196078431372548323 0 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.018999999999999999528 -0.070000000000000034417 0.06489093881237623096" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_material">
+        <color rgba="0.5999999999999999778 0.5999999999999999778 0.5999999999999999778 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.12962456815639683549 -0.010499999999999986774 0.065013432174047369738" rpy="-3.141592653589793116 7.1750566777276333942e-17 2.1913059978610238687" />
+      <geometry>
+        <mesh filename="../meshes/cell.stl" />
+      </geometry>
+      <material name="cell_material">
+        <color rgba="0.61568627450980395466 0.81176470588235294379 0.92941176470588238168 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.13962456815639684438 -0.063524458557367310951 0.031454953764361824609" rpy="-1.3044563776959597654e-16 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/holder.stl" />
+      </geometry>
+      <material name="holder_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.12962456815639683549 0.010500000000000004122 1.3432174047381232902e-05" rpy="8.3177805134519239719e-17 2.7557624392889133747e-16 0.75026546877138966529" />
+      <geometry>
+        <mesh filename="../meshes/cell.stl" />
+      </geometry>
+      <material name="cell_material">
+        <color rgba="0.61568627450980395466 0.81176470588235294379 0.92941176470588238168 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00099999999999953077812 0.0097000000000003246819 0.064500938812376201748" rpy="1.0972295724176328418e-22 1.5707963267948743535 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00099999999999953077812 0.0097000000000003246819 0.064500938812376201748" rpy="1.0972295724176328418e-22 1.5707963267948743535 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00099999999999953077812 0.0097000000000003246819 0.064500938812376201748" rpy="1.0972295724176328418e-22 1.5707963267948743535 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00099999999999953077812 0.0097000000000003246819 0.064500938812376201748" rpy="1.0972295724176328418e-22 1.5707963267948743535 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00099999999999958585559 0.012600000000000624589 0.064500938812376257259" rpy="1.0972295724176328418e-22 1.5707963267948743535 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999630129 -0.035000000000001522948 0.055390938812376840084" rpy="-1.570796326794896336 2.2204460492502903617e-14 3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999630129 -0.035000000000001522948 0.055390938812376840084" rpy="-1.570796326794896336 2.2204460492502903617e-14 3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999630129 -0.035000000000001522948 0.055390938812376840084" rpy="-1.570796326794896336 2.2204460492502903617e-14 3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999630129 -0.035000000000001522948 0.055390938812376840084" rpy="-1.570796326794896336 2.2204460492502903617e-14 3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999546862 -0.035000000000001536826 0.052490938812376819467" rpy="-1.570796326794896336 2.2204460492502903617e-14 3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999921563 0.035000000000001384171 0.055390938812376840084" rpy="-1.570796326794896558 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999921563 0.035000000000001384171 0.055390938812376840084" rpy="-1.570796326794896558 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999921563 0.035000000000001384171 0.055390938812376840084" rpy="-1.570796326794896558 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.044499999999999921563 0.035000000000001384171 0.055390938812376840084" rpy="-1.570796326794896558 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.04449999999999981054 0.035000000000001238454 0.052490938812376632117" rpy="-1.570796326794896558 2.220446049250285944e-14 -3.141592653589793116" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_top__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_top__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_top__dark.stl" />
+      </geometry>
+      <material name="lamp_dark_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_bottom__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_bottom__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_bottom__dark.stl" />
+      </geometry>
+      <material name="lamp_dark_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_rear__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_rear__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_rear__dark.stl" />
+      </geometry>
+      <material name="lamp_dark_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_tail_cap__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_front__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.901960784 0.909803922 0.890196078 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_front__lens.stl" />
+      </geometry>
+      <material name="lamp_lens_material">
+        <color rgba="0.105882353 0.168627451 0.2 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_body_front__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0553066029 -8.00472687e-05 0.0396180367" rpy="0 0 0" />
+      <mass value="0.721629479" />
+      <inertia ixx="0.00169628371" ixy="-1.17801046e-05" ixz="-8.04860281e-05" iyy="0.00398609698" iyz="-2.99351935e-06" izz="0.00342789346" />
+    </inertial>
+    <collision>
+      <origin xyz="-0.0295 0 0.03575" rpy="0 0 0" />
+      <geometry>
+        <box size="0.169 0.11 0.1445" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.15 0 0.0365" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.045" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="hip_roll_assembly">
+    <visual>
+      <origin xyz="-3.3306690738754696213e-16 -0.034999999999999101274 0.019049999999999983613" rpy="-8.7699839287071152073e-16 7.0914210924513341518e-16 -6.6960326172708786896e-16" />
+      <geometry>
+        <mesh filename="../meshes/roll_motor_bottom.stl" />
+      </geometry>
+      <material name="roll_motor_bottom_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.034999999999999989453 0.019050000000000011369" rpy="-3.2139686811656498914e-33 -1.4298103907199264377e-30 3.250599675800221937e-43" />
+      <geometry>
+        <mesh filename="../meshes/roll_motor_top.stl" />
+      </geometry>
+      <material name="lamp_roll_motor_top_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0096000000000019836827 7.3691053259494765371e-15 -0.020515000000001309965" rpy="-1.5707963267951907671 -1.5707963267947837593 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0096000000000019836827 7.3691053259494765371e-15 -0.020515000000001309965" rpy="-1.5707963267951907671 -1.5707963267947837593 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0096000000000019836827 7.3691053259494765371e-15 -0.020515000000001309965" rpy="-1.5707963267951907671 -1.5707963267947837593 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0096000000000019836827 7.3691053259494765371e-15 -0.020515000000001309965" rpy="-1.5707963267951907671 -1.5707963267947837593 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.012500000000002495226 5.9882654390719380899e-15 -0.02051500000000196916" rpy="-1.5707963267951907671 -1.5707963267947837593 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00079508052674466121908 -5.4654095770169530693e-06 -0.033060020136905461652" rpy="0 0 0" />
+      <mass value="0.06648000000000005294" />
+      <inertia ixx="2.4441098454925410787e-05" ixy="2.3565814729744234821e-09" ixz="-3.8105868119091993457e-07" iyy="2.8181841945864030474e-05" iyz="-7.5003565219383821109e-09" izz="1.4268673550007194114e-05" />
+    </inertial>
+  </link>
+  <link name="left_roll_to_pitch_assembly">
+    <visual>
+      <origin xyz="-0.03500000000000001027 -0.06500000000000000222 0.019050000000000021777" rpy="1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/left_roll_to_pitch.stl" />
+      </geometry>
+      <material name="lamp_left_roll_to_pitch_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.064699999999999840972 -1.4826464708739273135e-17 0.0096099999999999796696" rpy="1.5707963267948956698 1.5707963267948954478 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.064699999999999840972 -1.4826464708739273135e-17 0.0096099999999999796696" rpy="1.5707963267948956698 1.5707963267948954478 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.064699999999999840972 -1.4826464708739273135e-17 0.0096099999999999796696" rpy="1.5707963267948956698 1.5707963267948954478 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.064699999999999840972 -1.4826464708739273135e-17 0.0096099999999999796696" rpy="1.5707963267948956698 1.5707963267948954478 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.067600000000001769784 3.657284978336727832e-16 0.0096099999999997767069" rpy="1.5707963267948956698 1.5707963267948954478 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.050804245437506757865 -0.00041104958524988720932 0.020470437421083776536" rpy="0 0 0" />
+      <mass value="0.075160000000000060094" />
+      <inertia ixx="2.5233522240271823986e-05" ixy="1.2213346145566614239e-07" ixz="-5.9049889515449490736e-07" iyy="4.1385485577274770804e-05" iyz="-1.0754428972189030398e-07" izz="2.8126993683182125925e-05" />
+    </inertial>
+  </link>
+  <link name="knee_and_ankle_assembly">
+    <visual>
+      <origin xyz="0.016059999999999997888 0.1436499999999999444 0.10924999999999998601" rpy="-1.570796326794896558 5.1567714115613726028e-27 1.6653345369377348106e-16" />
+      <geometry>
+        <mesh filename="../meshes/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000018705 0.14364999999999997216 0.10914999999999995539" rpy="-1.57079632679489678 -1.8345638269942055852e-28 5.5511151231283095222e-17" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_right_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_right_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000001358 0.14365000000000002767 0.10914999999999992764" rpy="-1.57079632679489678 2.4194302416433997039e-29 0" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="4.4408920985006261617e-16 -0.053150000000001439149 0.009549999999999739253" rpy="-1.570796326794896558 2.6413756779272067634e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="4.4408920985006261617e-16 -0.053150000000001439149 0.009549999999999739253" rpy="-1.570796326794896558 2.6413756779272067634e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="4.4408920985006261617e-16 -0.053150000000001439149 0.009549999999999739253" rpy="-1.570796326794896558 2.6413756779272067634e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="4.4408920985006261617e-16 -0.053150000000001439149 0.009549999999999739253" rpy="-1.570796326794896558 2.6413756779272067634e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="7.3552275381416620803e-16 -0.05315000000000136976 0.0066499999999972136955" rpy="-1.570796326794896558 2.6413756779272067634e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_left__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_left__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_left__dark.stl" />
+      </geometry>
+      <material name="lamp_dark_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00233290382 -0.0396449073 0.0104340299" rpy="0 0 0" />
+      <mass value="0.119792725" />
+      <inertia ixx="0.00020931968" ixy="-2.57702591e-05" ixz="3.62681415e-06" iyy="8.09102793e-05" iyz="2.04610232e-05" izz="0.000222399965" />
+    </inertial>
+  </link>
+  <link name="knee_and_ankle_assembly_2">
+    <visual>
+      <origin xyz="0.016059999999998287451 0.14365000000000685554 0.10924999999999794598" rpy="-1.5707963267948970021 2.2013640908009679411e-15 3.571962178840912929e-27" />
+      <geometry>
+        <mesh filename="../meshes/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000060338 0.14365000000000138769 0.10914999999999996927" rpy="-1.57079632679489678 1.1670253415690752805e-27 -1.0223637331664162331e-27" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_right_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_right_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000004827 0.14364999999999999991 0.10914999999999994151" rpy="-1.57079632679489678 5.822089083762987569e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-2.7755575615628913511e-17 -0.053150000000000072187 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413756771629933241e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-2.7755575615628913511e-17 -0.053150000000000072187 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413756771629933241e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-2.7755575615628913511e-17 -0.053150000000000072187 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413756771629933241e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-2.7755575615628913511e-17 -0.053150000000000072187 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413756771629933241e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-7.0082828429463006614e-16 -0.053150000000000099942 0.0066499999999981157517" rpy="-1.570796326794896558 2.6413756771629933241e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="5.0185935256645920267e-06 -0.057746501775911777965 0.018113576234400546872" rpy="0 0 0" />
+      <mass value="0.072590000000000057256" />
+      <inertia ixx="4.9957470488425233766e-05" ixy="1.0381659904814674936e-08" ixz="2.2517542781916217196e-09" iyy="1.8727312047200110276e-05" iyz="8.8104946302399228986e-08" izz="4.2393204018240234713e-05" />
+    </inertial>
+  </link>
+  <link name="foot_assembly">
+    <visual>
+      <origin xyz="0.016060000000000015236 0.22230000000000008087 0.10905000000000000804" rpy="-1.570796326794896558 -1.5415933572433602064e-29 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_side.stl" />
+      </geometry>
+      <material name="lamp_foot_side_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016559999999999977516 0.2228000000000002756 0.1095500000000003693" rpy="-1.570796326794896558 4.8789097761693540394e-18 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_tpu.stl" />
+      </geometry>
+      <material name="lamp_foot_bottom_tpu_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.016559999999999977516 0.2228000000000002756 0.1095500000000003693" rpy="-1.570796326794896558 4.8789097761693540394e-18 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_tpu.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.016559999999999963638 0.22280000000000038662 0.1095500000000003693" rpy="-1.570796326794896558 4.8789097761693540394e-18 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_pla.stl" />
+      </geometry>
+      <material name="lamp_foot_bottom_pla_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000015236 0.22230000000000008087 0.10905000000000000804" rpy="-1.570796326794896558 -1.5415933572433602064e-29 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_top.stl" />
+      </geometry>
+      <material name="lamp_foot_top_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.011071805405810810838 -0.024660828914054331445 0.019062631505101720886" rpy="0 0 0" />
+      <mass value="0.075240000000000001323" />
+      <inertia ixx="1.8748234895611842787e-05" ixy="1.5883913417291485579e-06" ixz="-6.5235393392554439271e-09" iyy="6.7442711017631486138e-05" iyz="5.6739084804828818974e-08" izz="6.0609999941114232999e-05" />
+    </inertial>
+  </link>
+  <joint name="left_ankle" type="revolute">
+    <origin xyz="-3.4694469519536141888e-17 -0.078650000000000178102 9.99999999999751088e-05" rpy="-2.6413756774523519415e-16 1.2220841311108591179e-26 2.7755576181993178136e-17" />
+    <parent link="knee_and_ankle_assembly_2" />
+    <child link="foot_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-1.57079633" upper="1.57079633" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="left_knee" type="revolute">
+    <origin xyz="1.3877787807814456755e-17 -0.078650000000000011569 9.9999999999961231012e-05" rpy="-2.6413756781799972404e-16 -2.7339812777890022088e-26 0" />
+    <parent link="knee_and_ankle_assembly" />
+    <child link="knee_and_ankle_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-1.57079633" upper="1.57079633" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="left_hip_pitch" type="revolute">
+    <origin xyz="0.074149999999999799405 1.3959102970750869588e-18 0.035109999999999912113" rpy="3.141592653589793116 1.5707963267948952257 0" />
+    <parent link="left_roll_to_pitch_assembly" />
+    <child link="knee_and_ankle_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-1.22173048" upper="0.523598776" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="left_hip_roll" type="revolute">
+    <origin xyz="0.019050000000003241424 2.0469737016526323714e-15 -0.046015000000000895464" rpy="-1.5707963267949442976 1.0251581517556108667e-13 1.5707963267946023489" />
+    <parent link="hip_roll_assembly" />
+    <child link="left_roll_to_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.436332313" upper="0.436332313" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="left_hip_yaw" type="revolute">
+    <origin xyz="-0.019000000000000290962 0.035000000000001273148 0.045940938812378845357" rpy="-2.0757017677015319346e-16 -2.1982415887547258194e-14 -7.6136910267405882653e-27" />
+    <parent link="trunk_assembly" />
+    <child link="hip_roll_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.523598776" upper="0.523598776" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <link name="hip_roll_assembly_2">
+    <visual>
+      <origin xyz="-3.6429192995512948983e-16 -0.034999999999999351075 0.019050000000000018308" rpy="4.4170622972759838776e-18 -5.5503510379569914253e-17 -3.0531133177191770349e-16" />
+      <geometry>
+        <mesh filename="../meshes/roll_motor_bottom.stl" />
+      </geometry>
+      <material name="roll_motor_bottom_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="3.4694469519536141888e-18 -0.035000000000000017208 0.019050000000000018308" rpy="8.064977813604698211e-33 3.2047474275637062212e-31 -1.1957048213566483917e-32" />
+      <geometry>
+        <mesh filename="../meshes/roll_motor_top.stl" />
+      </geometry>
+      <material name="lamp_roll_motor_top_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.009600000000011033735 3.8517800060589024724e-14 -0.020515000000002000385" rpy="-1.5707963267951956521 -1.5707963267947591124 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.009600000000011033735 3.8517800060589024724e-14 -0.020515000000002000385" rpy="-1.5707963267951956521 -1.5707963267947591124 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.009600000000011033735 3.8517800060589024724e-14 -0.020515000000002000385" rpy="-1.5707963267951956521 -1.5707963267947591124 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.009600000000011033735 3.8517800060589024724e-14 -0.020515000000002000385" rpy="-1.5707963267951956521 -1.5707963267947591124 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.012500000000016761592 3.9114544936325046365e-14 -0.020515000000002069774" rpy="-1.5707963267951956521 -1.5707963267947591124 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00079508052675062086158 -5.4654095489695737564e-06 -0.033060020136904864907" rpy="0 0 0" />
+      <mass value="0.06648000000000005294" />
+      <inertia ixx="2.444109845492506181e-05" ixy="2.3565814728317993465e-09" ixz="-3.810586811908133143e-07" iyy="2.8181841945863342683e-05" iyz="-7.5003565177856955535e-09" izz="1.426867355000683836e-05" />
+    </inertial>
+  </link>
+  <link name="right_roll_to_pitch_assembly">
+    <visual>
+      <origin xyz="0.03500000000000001027 -0.065000000000000016098 0.019050000000000021777" rpy="1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/right_roll_to_pitch.stl" />
+      </geometry>
+      <material name="lamp_right_roll_to_pitch_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.06469999999999997975 1.0421893383016911372e-17 0.0096099999999999918127" rpy="-1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.06469999999999997975 1.0421893383016911372e-17 0.0096099999999999918127" rpy="-1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.06469999999999997975 1.0421893383016911372e-17 0.0096099999999999918127" rpy="-1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.06469999999999997975 1.0421893383016911372e-17 0.0096099999999999918127" rpy="-1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.067600000000005655565 9.5220055798539426917e-17 0.0096099999999999848738" rpy="-1.570796326794896558 1.570796326794896336 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.050804245559722800707 -0.00042074186984666911556 0.02047043747768734559" rpy="0 0 0" />
+      <mass value="0.075160000000000060094" />
+      <inertia ixx="2.5232917470048167705e-05" ixy="-1.305278601732912787e-07" ixz="5.9049873224165432398e-07" iyy="4.1385487041400236094e-05" iyz="-9.1342675969409102721e-08" izz="2.8126389586193964503e-05" />
+    </inertial>
+  </link>
+  <link name="knee_and_ankle_assembly_3">
+    <visual>
+      <origin xyz="0.0160600000000000534 -0.1436499999999996946 -0.072149999999999658851" rpy="1.570796326794896558 -6.5506092691232114014e-26 -5.1246376555419674487e-28" />
+      <geometry>
+        <mesh filename="../meshes/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000008297 -0.14365000000000002767 -0.072049999999999891909" rpy="1.570796326794896336 -2.4326670647182607238e-29 5.0289882707839502595e-30" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_right_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_right_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000015236 -0.14364999999999930602 -0.072049999999999558842" rpy="1.570796326794896336 6.8715723720396827557e-28 5.5511151231262510883e-17" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-1.3877787807814456755e-17 0.053149999999999530953 0.027549999999999699729" rpy="1.570796326794896558 -2.6413756807534671101e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-1.3877787807814456755e-17 0.053149999999999530953 0.027549999999999699729" rpy="1.570796326794896558 -2.6413756807534671101e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-1.3877787807814456755e-17 0.053149999999999530953 0.027549999999999699729" rpy="1.570796326794896558 -2.6413756807534671101e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-1.3877787807814456755e-17 0.053149999999999530953 0.027549999999999699729" rpy="1.570796326794896558 -2.6413756807534671101e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-3.3306690738754696213e-16 0.053149999999998955025 0.030449999999998561551" rpy="1.570796326794896558 -2.6413756807534671101e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_right__offwhite.stl" />
+      </geometry>
+      <material name="lamp_offwhite_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_right__green.stl" />
+      </geometry>
+      <material name="lamp_green_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/lamp_cache_right__dark.stl" />
+      </geometry>
+      <material name="lamp_dark_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00233290385 0.0396449073 0.0109643655" rpy="0 0 0" />
+      <mass value="0.119792725" />
+      <inertia ixx="0.000210310639" ixy="2.5770259e-05" ixz="3.76916199e-06" iyy="8.19012384e-05" iyz="-2.14271348e-05" izz="0.000222399964" />
+    </inertial>
+  </link>
+  <link name="knee_and_ankle_assembly_4">
+    <visual>
+      <origin xyz="0.016060000000000192177 0.14364999999999975011 0.10925000000000001377" rpy="-1.570796326794896558 -6.9397465996678598963e-25 -5.5511151231283082896e-17" />
+      <geometry>
+        <mesh filename="../meshes/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000022174 0.14364999999999811253 0.10914999999999996927" rpy="-1.57079632679489678 -1.69557309379293477e-27 -5.5511151233026009436e-17" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_right_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_right_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000008297 0.14365000000000005542 0.10914999999999994151" rpy="-1.57079632679489678 -2.4848987773340104688e-29 0" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.053150000000000016676 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413757060755072442e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.053150000000000016676 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413757060755072442e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.053150000000000016676 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413757060755072442e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.053150000000000016676 0.0095499999999999751754" rpy="-1.570796326794896558 2.6413757060755072442e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="2.7061686225238190673e-16 -0.053150000000000099942 0.006650000000000974576" rpy="-1.570796326794896558 2.6413757060755072442e-16 1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="5.0185935258263388972e-06 -0.057746501775911528165 0.018113576234400654424" rpy="0 0 0" />
+      <mass value="0.072590000000000057256" />
+      <inertia ixx="4.9957470488426087576e-05" ixy="1.0381659904669149051e-08" ixz="2.2517542780730561322e-09" iyy="1.8727312047200333892e-05" iyz="8.81049463023687358e-08" izz="4.2393204018240885234e-05" />
+    </inertial>
+  </link>
+  <link name="foot_assembly_2">
+    <visual>
+      <origin xyz="0.016060000000000011766 0.22230000000000005311 0.10905000000000002192" rpy="-1.570796326794896558 -6.3235055153876968389e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_side.stl" />
+      </geometry>
+      <material name="lamp_foot_side_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016560000000000230785 0.22280000000000016458 0.10955000000000063298" rpy="-1.570796326794896558 -6.3235055153876968389e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_tpu.stl" />
+      </geometry>
+      <material name="lamp_foot_bottom_tpu_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.016560000000000230785 0.22280000000000016458 0.10955000000000063298" rpy="-1.570796326794896558 -6.3235055153876968389e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_tpu.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.016560000000000230785 0.22280000000000016458 0.10955000000000063298" rpy="-1.570796326794896558 -6.3235055153876968389e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_bottom_pla.stl" />
+      </geometry>
+      <material name="lamp_foot_bottom_pla_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.016060000000000011766 0.22230000000000005311 0.10905000000000002192" rpy="-1.570796326794896558 -6.3235055153876968389e-30 0" />
+      <geometry>
+        <mesh filename="../meshes/foot_top.stl" />
+      </geometry>
+      <material name="lamp_foot_top_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.011071805405810940942 -0.02466082891405442859 0.019062631505101859664" rpy="0 0 0" />
+      <mass value="0.075240000000000001323" />
+      <inertia ixx="1.8748234895611886832e-05" ixy="1.5883913417292040386e-06" ixz="-6.5235393392663494763e-09" iyy="6.7442711017631513243e-05" iyz="5.6739084804884087874e-08" izz="6.0609999941114287209e-05" />
+    </inertial>
+  </link>
+  <joint name="right_ankle" type="revolute">
+    <origin xyz="-6.9388939039072283776e-18 -0.078650000000000039324 9.9999999999961231012e-05" rpy="-2.6413756984180028828e-16 -6.9382288127881716121e-25 -5.1722034616178551878e-17" />
+    <parent link="knee_and_ankle_assembly_4" />
+    <child link="foot_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-1.57079633" upper="1.57079633" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="right_knee" type="revolute">
+    <origin xyz="-6.9388939039072283776e-18 0.078649999999999414824 0.036999999999999658162" rpy="3.141592653589793116 -2.0819102970830263503e-24 5.0289882707839502595e-30" />
+    <parent link="knee_and_ankle_assembly_3" />
+    <child link="knee_and_ankle_assembly_4" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-1.57079633" upper="1.57079633" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="right_hip_pitch" type="revolute">
+    <origin xyz="-0.074149999999999799405 3.1868767607495795957e-16 0.035110000000000016196" rpy="-2.3836094894413110414e-24 1.570796326794896336 0" />
+    <parent link="right_roll_to_pitch_assembly" />
+    <child link="knee_and_ankle_assembly_3" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.523598776" upper="1.22173048" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="right_hip_roll" type="revolute">
+    <origin xyz="0.019050000000008261714 3.78516662458139308e-14 -0.046015000000003032643" rpy="-1.5707963267947879782 -8.4491074221037422062e-14 1.5707963267945974639" />
+    <parent link="hip_roll_assembly_2" />
+    <child link="right_roll_to_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.436332313" upper="0.436332313" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="right_hip_yaw" type="revolute">
+    <origin xyz="-0.018999999999998431338 -0.03500000000000151601 0.045940938812377415945" rpy="-4.6224992538811313716e-16 -2.2037927038832600325e-14 -1.6653345370219725828e-16" />
+    <parent link="trunk_assembly" />
+    <child link="hip_roll_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.523598776" upper="0.523598776" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <link name="neck_pitch_assembly">
+    <visual>
+      <origin xyz="-0.020000000000000003886 -0.025110000000000007314 0.019049999999999980144" rpy="-1.57079632679489678 -5.7226758296263346013e-34 0" />
+      <geometry>
+        <mesh filename="../meshes/neck_left_sheet.stl" />
+      </geometry>
+      <material name="neck_left_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.019999999999999983069 -0.025110000000000007314 0.019050000000000018308" rpy="-1.57079632679489678 2.9174024805477541804e-17 0" />
+      <geometry>
+        <mesh filename="../meshes/neck_right_sheet.stl" />
+      </geometry>
+      <material name="neck_right_sheet_material">
+        <color rgba="0.22352941176470589313 0.21960784313725489891 0.21960784313725489891 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-4.6451557877968951971e-15 0.040500000000001076805 0.0094500000000000018013" rpy="-1.570796326794896558 -1.1963610174028695711e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-4.6451557877968951971e-15 0.040500000000001076805 0.0094500000000000018013" rpy="-1.570796326794896558 -1.1963610174028695711e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-4.6451557877968951971e-15 0.040500000000001076805 0.0094500000000000018013" rpy="-1.570796326794896558 -1.1963610174028695711e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-4.6451557877968951971e-15 0.040500000000001076805 0.0094500000000000018013" rpy="-1.570796326794896558 -1.1963610174028695711e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-4.6310611595545836394e-15 0.040500000000001187828 0.0065499999999996099537" rpy="-1.570796326794896558 -1.1963610174028695711e-16 -1.570796326794896558" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-5.6313726543509343256e-06 0.049296760188245386525 0.018178555579869758868" rpy="0 0 0" />
+      <mass value="0.066180000000000058225" />
+      <inertia ixx="3.4945638152178037808e-05" ixy="8.7563261033050618581e-09" ixz="-2.1559156609796960061e-09" iyy="1.7023145118232429324e-05" iyz="-1.8518807639996545184e-08" izz="2.8004252155145963987e-05" />
+    </inertial>
+  </link>
+  <link name="head_pitch_to_yaw">
+    <visual>
+      <origin xyz="-0.020000000000000017764 -0.091110000000000052056 0.01905000000000000096" rpy="-1.570796326794896558 7.9294345455100184532e-33 -2.5410719686278673872e-30" />
+      <geometry>
+        <mesh filename="../meshes/head_pitch_to_yaw.stl" />
+      </geometry>
+      <material name="head_pitch_to_yaw_material">
+        <color rgba="0.4000000000000000222 0.4000000000000000222 0.4000000000000000222 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0076624665903661749386 0.026014958700652721091 0.018668069848403360395" rpy="0 0 0" />
+      <mass value="0.016937787992335997383" />
+      <inertia ixx="9.4303589355219884623e-06" ixy="1.351952788299898561e-06" ixz="3.0589894259326036064e-08" iyy="4.6476284415361823608e-06" iyz="-8.4280232933014340716e-08" izz="8.0291501280952298655e-06" />
+    </inertial>
+  </link>
+  <link name="neck_yaw_assembly">
+    <visual>
+      <origin xyz="-0.020000000000000399403 -1.7526128118228179176e-16 -0.1482099999999997586" rpy="-1.6401918885578133178e-14 -4.5219687082974091848e-30 -3.1578605360630712105e-29" />
+      <geometry>
+        <mesh filename="../meshes/head_yaw_to_roll.stl" />
+      </geometry>
+      <material name="head_yaw_to_roll_material">
+        <color rgba="0.64705882352941179736 0.64705882352941179736 0.64705882352941179736 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000022649 7.1828393927164668753e-19 -0.0094499999999999861888" rpy="1.570796326794896558 -1.3665250874134194164e-30 -6.3350563935584114029e-30" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000022649 7.1828393927164668753e-19 -0.0094499999999999861888" rpy="1.570796326794896558 -1.3665250874134194164e-30 -6.3350563935584114029e-30" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000022649 7.1828393927164668753e-19 -0.0094499999999999861888" rpy="1.570796326794896558 -1.3665250874134194164e-30 -6.3350563935584114029e-30" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000022649 7.1828393927164668753e-19 -0.0094499999999999861888" rpy="1.570796326794896558 -1.3665250874134194164e-30 -6.3350563935584114029e-30" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025499999999999817951 1.5802246663976227126e-17 -0.0065500000000004166001" rpy="1.570796326794896558 -1.3665250874134194164e-30 -6.3350563935584114029e-30" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0041290688015579134207 3.9574458977432641613e-06 -0.022282839840630268985" rpy="0 0 0" />
+      <mass value="0.09180988857925044544" />
+      <inertia ixx="3.1170636339689771095e-05" ixy="4.2942915561174826103e-09" ixz="-4.4125133978803805264e-06" iyy="6.9493543438961454277e-05" iyz="-3.8202750258600759636e-09" izz="7.0402479889611943153e-05" />
+    </inertial>
+  </link>
+  <link name="head_assembly">
+    <visual>
+      <origin xyz="-0.12906000000000428241 2.9835888534085475143e-16 0.060949999999999886213" rpy="7.0798265109979077958e-31 1.5707963267948956698 0" />
+      <geometry>
+        <mesh filename="../meshes/head_roll_mount.stl" />
+      </geometry>
+      <material name="head_roll_mount_material">
+        <color rgba="0.50196078431372548323 0.50196078431372548323 0.50196078431372548323 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="6.3837823915946501074e-16 -0.034999999999999240052 0.1673250000000001958" rpy="2.7755575616297359729e-16 4.8251187118251247395e-27 -2.2204460492471524603e-16" />
+      <geometry>
+        <mesh filename="../meshes/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_material">
+        <color rgba="0.5999999999999999778 0.5999999999999999778 0.5999999999999999778 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000050404 7.1828393927164668753e-19 -0.0094500000000000000666" rpy="1.570796326794896558 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0123middlecase_56.stl" />
+      </geometry>
+      <material name="wj-wk00-0123middlecase_56_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000050404 7.1828393927164668753e-19 -0.0094500000000000000666" rpy="1.570796326794896558 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/drive_palonier.stl" />
+      </geometry>
+      <material name="drive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000050404 7.1828393927164668753e-19 -0.0094500000000000000666" rpy="1.570796326794896558 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0124bottomcase_45.stl" />
+      </geometry>
+      <material name="wj-wk00-0124bottomcase_45_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.025500000000000050404 7.1828393927164668753e-19 -0.0094500000000000000666" rpy="1.570796326794896558 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/wj-wk00-0122topcabinetcase_95.stl" />
+      </geometry>
+      <material name="wj-wk00-0122topcabinetcase_95_material">
+        <color rgba="0.24705882352941177516 0.24313725490196078094 0.24313725490196078094 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.02550000000000032796 3.3392071659837929687e-16 -0.0065499999999983141152" rpy="1.570796326794896558 -0 0" />
+      <geometry>
+        <mesh filename="../meshes/passive_palonier.stl" />
+      </geometry>
+      <material name="passive_palonier_material">
+        <color rgba="0.62352941176470588758 0.66666666666666662966 0.70196078431372543882 1.0" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_shell_main.stl" />
+      </geometry>
+      <material name="v6_lamp_shell_main_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_accent_hood_lip.stl" />
+      </geometry>
+      <material name="v6_accent_hood_lip_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_blocks.stl" />
+      </geometry>
+      <material name="v6_livery_blocks_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_pinstripes.stl" />
+      </geometry>
+      <material name="v6_livery_pinstripes_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_numbers.stl" />
+      </geometry>
+      <material name="v6_livery_numbers_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_split_front.stl" />
+      </geometry>
+      <material name="v6_livery_split_front_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_belly_cover.stl" />
+      </geometry>
+      <material name="v6_lamp_belly_cover_material">
+        <color rgba="0.925490196 0.925490196 0.901960784 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_belly.stl" />
+      </geometry>
+      <material name="v6_livery_belly_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_bearing_block.stl" />
+      </geometry>
+      <material name="v6_lamp_bearing_block_material">
+        <color rgba="0.662745098 0.690196078 0.71372549 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_shell_rear.stl" />
+      </geometry>
+      <material name="v6_lamp_shell_rear_material">
+        <color rgba="0.949019608 0.949019608 0.925490196 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_pinstripe_rear.stl" />
+      </geometry>
+      <material name="v6_livery_pinstripe_rear_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_livery_split_rear.stl" />
+      </geometry>
+      <material name="v6_livery_split_rear_material">
+        <color rgba="0.168627451 0.188235294 0.207843137 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_rear_cap.stl" />
+      </geometry>
+      <material name="v6_lamp_rear_cap_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_face.stl" />
+      </geometry>
+      <material name="v6_lamp_face_material">
+        <color rgba="0.901960784 0.909803922 0.890196078 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_eye_retainer.stl" />
+      </geometry>
+      <material name="v6_eye_retainer_material">
+        <color rgba="0.137254902 0.149019608 0.168627451 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_led_carrier.stl" />
+      </geometry>
+      <material name="v6_lamp_led_carrier_material">
+        <color rgba="0.77254902 0.796078431 0.819607843 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_diffuser.stl" />
+      </geometry>
+      <material name="v6_lamp_diffuser_material">
+        <color rgba="0.847058824 0.952941176 0.968627451 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_tray.stl" />
+      </geometry>
+      <material name="v6_lamp_tray_material">
+        <color rgba="0.682352941 0.733333333 0.768627451 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_speaker_plate.stl" />
+      </geometry>
+      <material name="v6_lamp_speaker_plate_material">
+        <color rgba="0.529411765 0.580392157 0.639215686 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_speaker_strap.stl" />
+      </geometry>
+      <material name="v6_lamp_speaker_strap_material">
+        <color rgba="0.603921569 0.654901961 0.709803922 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_servo_antenna_left.stl" />
+      </geometry>
+      <material name="v6_ref_servo_antenna_left_material">
+        <color rgba="0.168627451 0.22745098 0.333333333 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_servo_antenna_right.stl" />
+      </geometry>
+      <material name="v6_ref_servo_antenna_right_material">
+        <color rgba="0.168627451 0.22745098 0.333333333 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_glass_lens.stl" />
+      </geometry>
+      <material name="v6_ref_glass_lens_material">
+        <color rgba="0.105882353 0.168627451 0.2 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_led_strip.stl" />
+      </geometry>
+      <material name="v6_ref_led_strip_material">
+        <color rgba="0.909803922 0.88627451 0.784313725 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_raspberry_pi_5.stl" />
+      </geometry>
+      <material name="v6_ref_raspberry_pi_5_material">
+        <color rgba="0.184313725 0.490196078 0.31372549 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_ref_speaker_40mm.stl" />
+      </geometry>
+      <material name="v6_ref_speaker_40mm_material">
+        <color rgba="0.231372549 0.231372549 0.254901961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.03894 2.98358885e-16 0.01695" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0605" length="0.164" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.03894 2.98358885e-16 0.12295" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.05" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0386122406 -9.49446434e-05 0.0278885485" rpy="0 0 0" />
+      <mass value="0.510909728" />
+      <inertia ixx="0.00264880516" ixy="5.63643924e-07" ixz="-2.43149652e-06" iyy="0.00262413481" iyz="1.98718262e-07" izz="0.000975180433" />
+    </inertial>
+  </link>
+  <link name="left_antenna_holder">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_antenna_left.stl" />
+      </geometry>
+      <material name="v6_antenna_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0260699473 0.000890273844 2.54546886e-17" rpy="0 0 0" />
+      <mass value="0.0032" />
+      <inertia ixx="3.04738379e-08" ixy="-2.00660661e-08" ixz="-1.71667352e-21" iyy="1.82766248e-06" iyz="-1.9452703e-23" izz="1.80598577e-06" />
+    </inertial>
+  </link>
+  <joint name="left_antenna" type="revolute">
+    <origin xyz="0.07494 0.0579 0.05945" rpy="0 0 0" />
+    <parent link="head_assembly" />
+    <child link="left_antenna_holder" />
+    <axis xyz="0 1 0" />
+    <limit effort="0.2" velocity="6.0" lower="-2.0943951" upper="1.57079633" />
+    <dynamics damping="0.02" friction="0.005" />
+  </joint>
+  <link name="right_antenna_holder">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/v6_lamp_antenna_right.stl" />
+      </geometry>
+      <material name="v6_antenna_material">
+        <color rgba="0.184313725 0.831372549 0.352941176 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0260699473 -0.000890273844 2.548415e-17" rpy="0 0 0" />
+      <mass value="0.0032" />
+      <inertia ixx="3.04738379e-08" ixy="2.00660661e-08" ixz="-1.70498448e-21" iyy="1.82766248e-06" iyz="1.89573465e-23" izz="1.80598577e-06" />
+    </inertial>
+  </link>
+  <joint name="right_antenna" type="revolute">
+    <origin xyz="0.07494 -0.0579 0.05945" rpy="0 0 0" />
+    <parent link="head_assembly" />
+    <child link="right_antenna_holder" />
+    <axis xyz="0 1 0" />
+    <limit effort="0.2" velocity="6.0" lower="-2.0943951" upper="1.57079633" />
+    <dynamics damping="0.02" friction="0.005" />
+  </joint>
+  <joint name="head_roll" type="revolute">
+    <origin xyz="0.040950000000000097433 -1.7527483370943786056e-16 -0.019149999999999778311" rpy="-7.3227915058204641542e-14 -1.570796326794896336 0" />
+    <parent link="neck_yaw_assembly" />
+    <child link="head_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.523598776" upper="0.523598776" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="head_yaw" type="revolute">
+    <origin xyz="-1.6913553890773869171e-17 0.056999999999999939604 0.019050000000000014838" rpy="-1.570796326794896558 7.3522809646371816617e-14 6.1232339957365034931e-17" />
+    <parent link="head_pitch_to_yaw" />
+    <child link="neck_yaw_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-2.7925268" upper="2.7925268" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="head_pitch" type="revolute">
+    <origin xyz="8.6736173798840354721e-19 0.066000000000000016986 -3.4694469519536141888e-18" rpy="-1.4406834481465239151e-16 -1.1423136877781657605e-16 1.1213426021061680001e-13" />
+    <parent link="neck_pitch_assembly" />
+    <child link="head_pitch_to_yaw" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.785398163" upper="0.785398163" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+  <joint name="neck_pitch" type="revolute">
+    <origin xyz="0.00099999999999896352354 0.019150000000000326483 0.090000938812376238274" rpy="1.570796326794896558 8.9928064994637667153e-14 6.1232449686014378908e-17" />
+    <parent link="trunk_assembly" />
+    <child link="neck_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="3.23" velocity="5.24" lower="-0.34906585" upper="1.13446401" />
+    <dynamics damping="0.56" friction="0.068" />
+  </joint>
+</robot>

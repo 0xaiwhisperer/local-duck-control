@@ -1,0 +1,10 @@
+{
+  "name": "TNKR Robot Control · Open Duck (ODC walk)",
+  "short_name": "TNKR Duck",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#FAF5EF",
+  "theme_color": "#FAF5EF",
+  "icons": [{ "src": "/ui/img/duck-icon.png", "sizes": "512x512", "type": "image/png" }]
+}
